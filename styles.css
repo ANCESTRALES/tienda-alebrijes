@@ -923,6 +923,24 @@ nav a {
 }
 */
 
+/* Fotografías de los alebrijes completa */
+.product img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .product img {
+    height: 210px;
+  }
+}
+
+
+
+
 
 
 
@@ -964,3 +982,6 @@ nav a {
   background: #f5e8e5;
   color: #b83225;
 }
+
+
+
