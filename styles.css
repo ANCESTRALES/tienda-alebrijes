@@ -1013,3 +1013,14 @@ nav a {
   margin-top: 12px;
 }
 
+
+
+
+
+
+/* Ocultar temporalmente el carrito */
+#cartButton,
+#cartPanel,
+.add-cart-button {
+  display: none !important;
+}
