@@ -300,6 +300,14 @@ function renderProducts() {
 
         <strong>${formatPrice(product.price)}</strong>
 
+${available ? `
+  <button class="add-cart-button" data-add-cart="${escapeHTML(product.id)}">
+    Agregar al carrito
+  </button>
+` : `
+  <p class="sold-out-message">Esta pieza no está disponible</p>
+`}
+
       </article>
     `;
   }).join("");
