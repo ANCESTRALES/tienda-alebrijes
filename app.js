@@ -149,7 +149,7 @@ async function loadProducts() {
   const { data, error } = await db
     .from("products")
     .select("*")
-    .eq("status", "available")
+    .in("status", ["available", "unavailable"])
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -233,20 +233,17 @@ function renderFilterOptions() {
 // MOSTRAR CATÁLOGO Y FILTRAR PRODUCTOS
 // ==========================================
 
+ 
+     
 function renderProducts() {
-
   const container = $("productList");
 
   if (!container) return;
 
-  const categoryFilter = $("categoryFilter");
-  const materialFilter = $("materialFilter");
-
-  const category = categoryFilter ? categoryFilter.value : "";
-  const material = materialFilter ? materialFilter.value : "";
+  const category = $("categoryFilter")?.value || "";
+  const material = $("materialFilter")?.value || "";
 
   const filteredProducts = products.filter(product => {
-
     const matchesCategory =
       !category ||
       normalize(product.category) === normalize(category);
@@ -269,8 +266,10 @@ function renderProducts() {
 
   container.innerHTML = filteredProducts.map(product => {
 
-    const images = product.images || [];
-    const firstImage = images[0] || "imagenes/LOGO.jpeg";
+    const firstImage =
+      product.images?.[0] || "imagenes/LOGO.jpeg";
+
+    const available = product.status === "available";
 
     return `
       <article class="product">
@@ -282,6 +281,10 @@ function renderProducts() {
         >
 
         <h3>${escapeHTML(product.name)}</h3>
+
+        <span class="product-status ${available ? "available" : "unavailable"}">
+          ${available ? "Disponible" : "No disponible"}
+        </span>
 
         <p>${escapeHTML(product.description || "")}</p>
 
@@ -297,69 +300,10 @@ function renderProducts() {
 
         <strong>${formatPrice(product.price)}</strong>
 
-        <a
-          class="whatsapp-button"
-          href="https://wa.me/529511234567?text=${encodeURIComponent(
-            `Hola, me interesa ${product.name}. ¿Me pueden dar más información?`
-          )}"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          💬 Consultar por WhatsApp
-        </a>
-
       </article>
     `;
   }).join("");
 }
-
-
-// ==========================================
-// FILTROS LATERALES
-// ==========================================
-
-const filterPanel = $("filterPanel");
-const filterOverlay = $("filterOverlay");
-
-function openFilters() {
-  filterPanel?.classList.add("open");
-  filterOverlay?.classList.add("active");
-  document.body.classList.add("filters-open");
-}
-
-function closeFilters() {
-  filterPanel?.classList.remove("open");
-  filterOverlay?.classList.remove("active");
-  document.body.classList.remove("filters-open");
-}
-
-$("openFilters")?.addEventListener("click", openFilters);
-
-$("closeFilters")?.addEventListener("click", closeFilters);
-
-filterOverlay?.addEventListener("click", closeFilters);
-
-$("applyFilters")?.addEventListener("click", () => {
-  renderProducts();
-  closeFilters();
-});
-
-$("clearFilters")?.addEventListener("click", () => {
-
-  $("categoryFilter").value = "";
-  $("materialFilter").value = "";
-
-  renderProducts();
-});
-
-document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") {
-    closeFilters();
-
-    $("galleryModal")?.classList.remove("open");
-  }
-});
 
 
 // ==========================================
