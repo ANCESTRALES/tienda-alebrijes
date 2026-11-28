@@ -538,6 +538,40 @@ $("cartItems")?.addEventListener("click", event => {
   saveCart();
 });
 
+// ==========================================
+// ABRIR Y CERRAR FILTROS
+// ==========================================
+
+const filterPanel = $("filterPanel");
+const filterOverlay = $("filterOverlay");
+
+$("openFilters")?.addEventListener("click", () => {
+  filterPanel?.classList.add("open");
+  filterOverlay?.classList.add("open");
+});
+
+$("closeFilters")?.addEventListener("click", () => {
+  filterPanel?.classList.remove("open");
+  filterOverlay?.classList.remove("open");
+});
+
+$("filterOverlay")?.addEventListener("click", () => {
+  filterPanel?.classList.remove("open");
+  filterOverlay?.classList.remove("open");
+});
+
+$("applyFilters")?.addEventListener("click", () => {
+  renderProducts();
+  filterPanel?.classList.remove("open");
+  filterOverlay?.classList.remove("open");
+});
+
+$("clearFilters")?.addEventListener("click", () => {
+  $("categoryFilter").value = "";
+  $("materialFilter").value = "";
+  renderProducts();
+});
+
 
 // ==========================================
 // ABRIR Y CERRAR CARRITO
