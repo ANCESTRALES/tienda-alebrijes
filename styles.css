@@ -505,9 +505,10 @@ footer {
   transition: 0.3s;
 }
 
-.filter-overlay.active {
+.filter-overlay.open {
   opacity: 1;
   visibility: visible;
+  cursor: pointer;
 }
 
 /* Panel lateral */
