@@ -985,3 +985,31 @@ nav a {
 
 
 
+
+/* Botón para agregar al carrito */
+.add-cart-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #315b3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-cart-button:hover {
+  background: #24452c;
+}
+
+/* Mensaje de producto agotado */
+.sold-out-message {
+  color: #b83225;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
