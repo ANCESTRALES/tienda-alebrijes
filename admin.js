@@ -1,3 +1,5 @@
+alert("ADMIN.JS ESTÁ FUNCIONANDO");
+
 
 // ==========================================
 // CONEXIÓN CON SUPABASE
