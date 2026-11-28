@@ -1,3 +1,4 @@
+
 // ==========================================
 // CONEXIÓN CON SUPABASE
 // ==========================================
@@ -11,12 +12,11 @@ const db = window.supabase.createClient(
 );
 
 
-
 // ==========================================
-// PRODUCTOS
+// PRODUCTOS ORIGINALES (RESPALDO)
 // ==========================================
 
-const products = [
+const manualProducts = [
   {
     id: 1,
     name: "Alebrije zorro",
@@ -87,25 +87,145 @@ const products = [
 
 
 // ==========================================
-// FORMATO DE PRECIOS
+// VARIABLES GENERALES
 // ==========================================
 
+let products = [...manualProducts];
+
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("alebrijesCart")) || [];
+} catch (error) {
+  cart = [];
+}
+
+let currentProduct = null;
+let currentImage = 0;
+let currentSlide = 0;
+
+
+// ==========================================
+// FUNCIONES AUXILIARES
+// ==========================================
+
+const $ = id => document.getElementById(id);
+
+const normalize = value =>
+  String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+
+const escapeHTML = value =>
+  String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+
 const formatPrice = value =>
-  value.toLocaleString("es-MX", {
+  Number(value || 0).toLocaleString("es-MX", {
     style: "currency",
     currency: "MXN"
   });
 
 
 // ==========================================
-// CARRITO
+// CARGAR PRODUCTOS DESDE SUPABASE
 // ==========================================
 
-let cart = JSON.parse(localStorage.getItem("alebrijesCart")) || [];
+async function loadProducts() {
 
-function saveCart() {
-  localStorage.setItem("alebrijesCart", JSON.stringify(cart));
-  renderCart();
+  const container = $("productList");
+
+  if (container) {
+    container.innerHTML = "<p>Cargando nuestros alebrijes...</p>";
+  }
+
+  const { data, error } = await db
+    .from("products")
+    .select("*")
+    .eq("status", "available")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error al cargar productos:", error);
+
+    products = [...manualProducts];
+
+    renderFilterOptions();
+    renderProducts();
+
+    return;
+  }
+
+  products = data.map(product => ({
+    ...product,
+    price: Number(product.price || 0),
+    images: Array.isArray(product.images)
+      ? product.images
+      : [],
+    height: product.height || "",
+    length: product.length || "",
+    width: product.width || ""
+  }));
+
+  renderFilterOptions();
+  renderProducts();
+
+  console.log("Productos cargados desde Supabase:", products.length);
+}
+
+
+// ==========================================
+// CARGAR OPCIONES DE FILTROS
+// ==========================================
+
+function renderFilterOptions() {
+
+  const categoryFilter = $("categoryFilter");
+  const materialFilter = $("materialFilter");
+
+  if (!categoryFilter || !materialFilter) return;
+
+  const selectedCategory = categoryFilter.value;
+  const selectedMaterial = materialFilter.value;
+
+  const categories = [
+    ...new Set(products.map(product => product.category).filter(Boolean))
+  ];
+
+  const materials = [
+    ...new Set(products.map(product => product.material).filter(Boolean))
+  ];
+
+  categoryFilter.innerHTML =
+    '<option value="">Todas las categorías</option>' +
+    categories.map(category => `
+      <option value="${escapeHTML(category)}">
+        ${escapeHTML(category)}
+      </option>
+    `).join("");
+
+  materialFilter.innerHTML =
+    '<option value="">Todos los materiales</option>' +
+    materials.map(material => `
+      <option value="${escapeHTML(material)}">
+        ${escapeHTML(material)}
+      </option>
+    `).join("");
+
+  categoryFilter.value = categories.includes(selectedCategory)
+    ? selectedCategory
+    : "";
+
+  materialFilter.value = materials.includes(selectedMaterial)
+    ? selectedMaterial
+    : "";
 }
 
 
@@ -114,27 +234,26 @@ function saveCart() {
 // ==========================================
 
 function renderProducts() {
-  const container = document.getElementById("productList");
 
-  const categoryFilter = document.getElementById("categoryFilter");
-  const materialFilter = document.getElementById("materialFilter");
+  const container = $("productList");
+
+  if (!container) return;
+
+  const categoryFilter = $("categoryFilter");
+  const materialFilter = $("materialFilter");
 
   const category = categoryFilter ? categoryFilter.value : "";
   const material = materialFilter ? materialFilter.value : "";
 
-  // Normalizar texto para reconocer Cartonería con acento
-  const normalize = value =>
-    String(value || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-
   const filteredProducts = products.filter(product => {
+
     const matchesCategory =
-      !category || product.category === category;
+      !category ||
+      normalize(product.category) === normalize(category);
 
     const matchesMaterial =
-      !material || normalize(product.material) === normalize(material);
+      !material ||
+      normalize(product.material) === normalize(material);
 
     return matchesCategory && matchesMaterial;
   });
@@ -148,131 +267,211 @@ function renderProducts() {
     return;
   }
 
-  container.innerHTML = filteredProducts.map(product => `
-    <article class="product">
+  container.innerHTML = filteredProducts.map(product => {
 
-      <img
-        src="${product.images[0]}"
-        alt="${product.name}"
-        data-gallery="${product.id}"
-      >
+    const images = product.images || [];
+    const firstImage = images[0] || "imagenes/LOGO.jpeg";
 
-      <h3>${product.name}</h3>
+    return `
+      <article class="product">
 
-      <p>${product.description}</p>
+        <img
+          src="${escapeHTML(firstImage)}"
+          alt="${escapeHTML(product.name)}"
+          data-gallery="${escapeHTML(product.id)}"
+        >
 
-      <p class="product-measures">
-        Alto: ${product.height || "Consultar"} ·
-        Largo: ${product.length || "Consultar"} ·
-        Ancho: ${product.width || "Consultar"}
-      </p>
+        <h3>${escapeHTML(product.name)}</h3>
 
-      <p>Material: ${product.material || "Consultar"}</p>
+        <p>${escapeHTML(product.description || "")}</p>
 
-      <strong>${formatPrice(product.price)}</strong>
+        <p class="product-measures">
+          Alto: ${escapeHTML(product.height || "Consultar")} ·
+          Largo: ${escapeHTML(product.length || "Consultar")} ·
+          Ancho: ${escapeHTML(product.width || "Consultar")}
+        </p>
 
-      <a
-        class="whatsapp-button"
-        href="https://wa.me/529511234567?text=${encodeURIComponent(
-          `Hola, me interesa ${product.name}.
-¿Me pueden dar más información?`
-        )}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        💬 Consultar por WhatsApp
-      </a>
+        <p>
+          Material: ${escapeHTML(product.material || "Consultar")}
+        </p>
 
-    </article>
-  `).join("");
+        <strong>${formatPrice(product.price)}</strong>
+
+        <a
+          class="whatsapp-button"
+          href="https://wa.me/529511234567?text=${encodeURIComponent(
+            `Hola, me interesa ${product.name}. ¿Me pueden dar más información?`
+          )}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 Consultar por WhatsApp
+        </a>
+
+      </article>
+    `;
+  }).join("");
 }
 
 
 // ==========================================
-// ABRIR Y CERRAR FILTROS
+// FILTROS LATERALES
 // ==========================================
 
-const filterPanel = document.getElementById("filterPanel");
-const filterOverlay = document.getElementById("filterOverlay");
+const filterPanel = $("filterPanel");
+const filterOverlay = $("filterOverlay");
 
 function openFilters() {
-  filterPanel.classList.add("open");
-  filterOverlay.classList.add("active");
+  filterPanel?.classList.add("open");
+  filterOverlay?.classList.add("active");
   document.body.classList.add("filters-open");
 }
 
 function closeFilters() {
-  filterPanel.classList.remove("open");
-  filterOverlay.classList.remove("active");
+  filterPanel?.classList.remove("open");
+  filterOverlay?.classList.remove("active");
   document.body.classList.remove("filters-open");
 }
 
-document.getElementById("openFilters").addEventListener("click", openFilters);
+$("openFilters")?.addEventListener("click", openFilters);
 
-document.getElementById("closeFilters").addEventListener("click", closeFilters);
+$("closeFilters")?.addEventListener("click", closeFilters);
 
-filterOverlay.addEventListener("click", closeFilters);
+filterOverlay?.addEventListener("click", closeFilters);
 
-document.getElementById("applyFilters").addEventListener("click", () => {
+$("applyFilters")?.addEventListener("click", () => {
   renderProducts();
   closeFilters();
 });
 
-document.getElementById("clearFilters").addEventListener("click", () => {
-  document.getElementById("categoryFilter").value = "";
-  document.getElementById("materialFilter").value = "";
+$("clearFilters")?.addEventListener("click", () => {
+
+  $("categoryFilter").value = "";
+  $("materialFilter").value = "";
 
   renderProducts();
 });
 
 document.addEventListener("keydown", event => {
+
   if (event.key === "Escape") {
     closeFilters();
+
+    $("galleryModal")?.classList.remove("open");
   }
 });
 
 
 // ==========================================
-// GALERÍA: ABRIR DESDE EL CATÁLOGO
+// GALERÍA DE FOTOGRAFÍAS
 // ==========================================
 
-document.getElementById("productList").addEventListener("click", event => {
-  const galleryId = event.target.dataset.gallery;
+const modal = $("galleryModal");
+const galleryImage = $("galleryImage");
 
-  if (galleryId) {
-    openGallery(Number(galleryId));
+function openGallery(productId) {
+
+  currentProduct = products.find(
+    product => String(product.id) === String(productId)
+  );
+
+  if (!currentProduct || !currentProduct.images.length) return;
+
+  currentImage = 0;
+
+  showGalleryImage();
+
+  modal?.classList.add("open");
+}
+
+function showGalleryImage() {
+
+  if (!currentProduct) return;
+
+  galleryImage.src = currentProduct.images[currentImage];
+
+  galleryImage.alt = currentProduct.name;
+}
+
+$("productList")?.addEventListener("click", event => {
+
+  const image = event.target.closest("[data-gallery]");
+
+  if (image) {
+    openGallery(image.dataset.gallery);
   }
+});
+
+$("closeGallery")?.addEventListener("click", () => {
+  modal?.classList.remove("open");
+});
+
+$("previousImage")?.addEventListener("click", () => {
+
+  if (!currentProduct) return;
+
+  currentImage =
+    (currentImage - 1 + currentProduct.images.length) %
+    currentProduct.images.length;
+
+  showGalleryImage();
+});
+
+$("nextImage")?.addEventListener("click", () => {
+
+  if (!currentProduct) return;
+
+  currentImage =
+    (currentImage + 1) % currentProduct.images.length;
+
+  showGalleryImage();
 });
 
 
 // ==========================================
-// MOSTRAR CARRITO
+// CARRITO
 // ==========================================
+
+function saveCart() {
+
+  localStorage.setItem("alebrijesCart", JSON.stringify(cart));
+
+  renderCart();
+}
 
 function renderCart() {
-  const container = document.getElementById("cartItems");
+
+  const container = $("cartItems");
+
+  if (!container) return;
 
   container.innerHTML = cart.length
     ? cart.map(product => `
       <div class="cart-item">
 
-        <img src="${product.images[0]}" alt="${product.name}">
+        <img
+          src="${escapeHTML(product.images?.[0] || "imagenes/LOGO.jpeg")}"
+          alt="${escapeHTML(product.name)}"
+        >
 
         <div class="cart-item-info">
 
-          <b>${product.name}</b>
+          <b>${escapeHTML(product.name)}</b>
 
           <p>${formatPrice(product.price)}</p>
 
-          <button class="quantity-button" data-minus="${product.id}">−</button>
+          <button class="quantity-button"
+            data-minus="${escapeHTML(product.id)}">−</button>
 
-          ${product.quantity}
+          ${Number(product.quantity)}
 
-          <button class="quantity-button" data-plus="${product.id}">+</button>
+          <button class="quantity-button"
+            data-plus="${escapeHTML(product.id)}">+</button>
 
           <br>
 
-          <button class="remove-button" data-remove="${product.id}">
+          <button class="remove-button"
+            data-remove="${escapeHTML(product.id)}">
             Eliminar
           </button>
 
@@ -282,55 +481,106 @@ function renderCart() {
     : "<p>Tu carrito está vacío 🛒</p>";
 
   const subtotal = cart.reduce(
-    (sum, product) => sum + product.price * product.quantity,
+    (sum, product) =>
+      sum + Number(product.price) * Number(product.quantity),
     0
   );
 
   const count = cart.reduce(
-    (sum, product) => sum + product.quantity,
+    (sum, product) => sum + Number(product.quantity),
     0
   );
 
   const shipping = 150;
 
-  document.getElementById("cartCount").textContent = count;
+  $("cartCount").textContent = count;
 
-  document.getElementById("subtotal").textContent =
-    formatPrice(subtotal);
+  $("subtotal").textContent = formatPrice(subtotal);
 
-  document.getElementById("shippingCost").textContent =
-    formatPrice(shipping);
+  $("shippingCost").textContent = formatPrice(shipping);
 
-  document.getElementById("total").textContent =
+  $("total").textContent =
     formatPrice(subtotal + (cart.length ? shipping : 0));
 }
+
+
+// ==========================================
+// AGREGAR PRODUCTOS AL CARRITO
+// ==========================================
+
+$("productList")?.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-add-cart]");
+
+  if (!button) return;
+
+  const product = products.find(
+    item => String(item.id) === String(button.dataset.addCart)
+  );
+
+  if (!product) return;
+
+  const existing = cart.find(
+    item => String(item.id) === String(product.id)
+  );
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+
+  alert("¡Producto agregado al carrito! 🛒");
+});
 
 
 // ==========================================
 // MODIFICAR Y ELIMINAR PRODUCTOS DEL CARRITO
 // ==========================================
 
-document.getElementById("cartItems").addEventListener("click", event => {
+$("cartItems")?.addEventListener("click", event => {
+
   const plus = event.target.dataset.plus;
   const minus = event.target.dataset.minus;
   const remove = event.target.dataset.remove;
 
   if (plus) {
-    const product = cart.find(p => p.id === Number(plus));
-    product.quantity++;
+
+    const product = cart.find(
+      item => String(item.id) === String(plus)
+    );
+
+    if (product) product.quantity++;
   }
 
   if (minus) {
-    const product = cart.find(p => p.id === Number(minus));
-    product.quantity--;
 
-    if (product.quantity <= 0) {
-      cart = cart.filter(p => p.id !== Number(minus));
+    const product = cart.find(
+      item => String(item.id) === String(minus)
+    );
+
+    if (product) {
+
+      product.quantity--;
+
+      if (product.quantity <= 0) {
+        cart = cart.filter(
+          item => String(item.id) !== String(minus)
+        );
+      }
     }
   }
 
   if (remove) {
-    cart = cart.filter(p => p.id !== Number(remove));
+
+    cart = cart.filter(
+      item => String(item.id) !== String(remove)
+    );
   }
 
   saveCart();
@@ -341,15 +591,15 @@ document.getElementById("cartItems").addEventListener("click", event => {
 // ABRIR Y CERRAR CARRITO
 // ==========================================
 
-const cartPanel = document.getElementById("cartPanel");
+const cartPanel = $("cartPanel");
 
-document.getElementById("cartButton").onclick = () => {
-  cartPanel.classList.add("open");
-};
+$("cartButton")?.addEventListener("click", () => {
+  cartPanel?.classList.add("open");
+});
 
-document.getElementById("closeCart").onclick = () => {
-  cartPanel.classList.remove("open");
-};
+$("closeCart")?.addEventListener("click", () => {
+  cartPanel?.classList.remove("open");
+});
 
 
 // ==========================================
@@ -364,68 +614,25 @@ const slides = [
   "imagenes/Jaguar/Jaguar.jpeg"
 ];
 
-let currentSlide = 0;
+if ($("heroImage")) {
 
-setInterval(() => {
-  currentSlide = (currentSlide + 1) % slides.length;
+  setInterval(() => {
 
-  document.getElementById("heroImage").src =
-    slides[currentSlide];
-}, 4000);
+    currentSlide = (currentSlide + 1) % slides.length;
 
+    $("heroImage").src = slides[currentSlide];
 
-// ==========================================
-// GALERÍA DE FOTOGRAFÍAS
-// ==========================================
-
-const modal = document.getElementById("galleryModal");
-const galleryImage = document.getElementById("galleryImage");
-
-let currentProduct = null;
-let currentImage = 0;
-
-function openGallery(productId) {
-  currentProduct = products.find(p => p.id === productId);
-
-  if (!currentProduct) return;
-
-  currentImage = 0;
-
-  showGalleryImage();
-
-  modal.classList.add("open");
+  }, 4000);
 }
-
-function showGalleryImage() {
-  galleryImage.src = currentProduct.images[currentImage];
-}
-
-document.getElementById("closeGallery").onclick = () => {
-  modal.classList.remove("open");
-};
-
-document.getElementById("previousImage").onclick = () => {
-  currentImage =
-    (currentImage - 1 + currentProduct.images.length) %
-    currentProduct.images.length;
-
-  showGalleryImage();
-};
-
-document.getElementById("nextImage").onclick = () => {
-  currentImage =
-    (currentImage + 1) % currentProduct.images.length;
-
-  showGalleryImage();
-};
 
 
 // ==========================================
 // ENVÍO DE DEMOSTRACIÓN
 // ==========================================
 
-document.getElementById("destination").addEventListener("input", event => {
-  const message = document.getElementById("shippingMessage");
+$("destination")?.addEventListener("input", event => {
+
+  const message = $("shippingMessage");
 
   message.textContent = /^\d{5}$/.test(event.target.value)
     ? "Costo de envío estimado: $150 MXN (demostración)"
@@ -437,8 +644,9 @@ document.getElementById("destination").addEventListener("input", event => {
 // FINALIZAR COMPRA
 // ==========================================
 
-document.getElementById("checkoutButton").onclick = () => {
-  const postalCode = document.getElementById("destination").value;
+$("checkoutButton")?.addEventListener("click", () => {
+
+  const postalCode = $("destination").value;
 
   if (!cart.length) {
     alert("Tu carrito está vacío.");
@@ -454,12 +662,12 @@ document.getElementById("checkoutButton").onclick = () => {
     "¡Excelente! Tu pedido está listo para el siguiente paso. " +
     "Todavía falta conectar el sistema de pagos y los envíos."
   );
-};
+});
 
 
 // ==========================================
 // INICIAR TIENDA
 // ==========================================
 
-renderProducts();
 renderCart();
+loadProducts();
