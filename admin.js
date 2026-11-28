@@ -1,4 +1,4 @@
-alert("ADMIN.JS ESTÁ FUNCIONANDO");
+//alert("ADMIN.JS ESTÁ FUNCIONANDO");
 
 
 // ==========================================
