@@ -1014,6 +1014,41 @@ nav a {
 }
 
 
+/* Filtros compactos en computadora */
+@media (min-width: 768px) {
+  .filter-panel {
+    padding: 18px;
+  }
+
+  .filter-heading {
+    margin-bottom: 12px;
+  }
+
+  .filter-content {
+    gap: 10px;
+  }
+
+  .filter-content label {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .filter-content select {
+    padding: 9px;
+    font-size: 14px;
+  }
+
+  .filter-actions {
+    margin-top: 15px;
+    gap: 8px;
+  }
+
+  .filter-actions button {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
 
 
 
