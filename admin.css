@@ -313,4 +313,37 @@ footer {
   .option-control button {
     width: 100%;
   }
+
+
+
+/* Botón para restablecer Base de datos */
+
+.resume-database-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.resume-database-btn:hover {
+  background: #ffedd5;
+}
+
+
+
+
+
 }
