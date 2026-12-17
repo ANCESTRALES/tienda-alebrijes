@@ -318,31 +318,41 @@ footer {
 
 /* Botón para restablecer Base de datos */
 
+
 .resume-database-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   width: 100%;
-  padding: 14px;
-  margin-top: 16px;
-  background: #fff7ed;
-  color: #c2410c;
-  border: 1px solid #fed7aa;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
-  cursor: pointer;
+  min-height: 52px;
+  margin-top: 18px;
+  padding: 14px 18px;
   box-sizing: border-box;
-  transition: 0.2s;
+
+  background: #d5b477;
+  color: #282c26;
+  border: 1px solid #c4a365;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,.10);
+  transition: all .25s ease;
 }
 
 .resume-database-btn:hover {
-  background: #ffedd5;
+  background: #e3c991;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(0,0,0,.15);
 }
 
-
+.resume-database-btn:active {
+  transform: scale(.98);
+}
 
 
 
