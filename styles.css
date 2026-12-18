@@ -1067,3 +1067,27 @@ nav a {
 
 
 
+/* ==========================================
+   VIDEOS EN LA GALERÍA
+========================================== */
+
+#galleryVideo {
+  max-width: 75%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #000;
+}
+
+@media (max-width: 600px) {
+  #galleryVideo {
+    max-width: 90%;
+    max-height: 65vh;
+    width: 90%;
+  }
+}
+
+
+
