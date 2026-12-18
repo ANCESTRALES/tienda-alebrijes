@@ -144,6 +144,36 @@
             </div>
           </div>
 
+
+
+<div class="full">
+  <label for="videos">Videos nuevos</label>
+
+  <input
+    id="videos"
+    type="file"
+    accept="video/mp4,video/webm,video/ogg"
+    multiple
+  >
+
+  <small>Puedes seleccionar varios videos.</small>
+</div>
+
+<div class="full">
+  <label for="videoUrls">Videos actuales (una dirección por línea)</label>
+
+  <textarea
+    id="videoUrls"
+    rows="4"
+    placeholder="Los videos actuales aparecerán aquí al editar un producto."
+  ></textarea>
+
+  <small>Al guardar, se conservarán las direcciones que dejes aquí.</small>
+</div>
+
+
+
+
           <div class="form-actions">
             <button type="submit" id="saveButton">Guardar producto</button>
             <button type="button" id="cancelButton" class="secondary">Limpiar</button>
