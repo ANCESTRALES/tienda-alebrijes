@@ -314,6 +314,20 @@ footer {
     width: 100%;
   }
 
+/* =================================
+   VIDEOS DEL PRODUCTO
+================================= */
+
+#videos {
+  padding: 14px;
+  background: #fffdfb;
+  border: 2px dashed #d9c9b9;
+  cursor: pointer;
+}
+
+#videoUrls {
+  background: #fffdfb;
+}
 
 
 /* Botón para restablecer Base de datos */
