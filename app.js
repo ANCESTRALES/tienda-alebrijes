@@ -164,15 +164,22 @@ async function loadProducts() {
   }
 
   products = data.map(product => ({
-    ...product,
-    price: Number(product.price || 0),
-    images: Array.isArray(product.images)
-      ? product.images
-      : [],
-    height: product.height || "",
-    length: product.length || "",
-    width: product.width || ""
-  }));
+  ...product,
+
+  price: Number(product.price || 0),
+
+  images: Array.isArray(product.images)
+    ? product.images
+    : [],
+
+  videos: Array.isArray(product.videos)
+    ? product.videos
+    : [],
+
+  height: product.height || "",
+  length: product.length || "",
+  width: product.width || ""
+}));
 
   renderFilterOptions();
   renderProducts();
@@ -314,20 +321,68 @@ ${available ? `
 }
 
 
-// ==========================================
-// GALERÍA DE FOTOGRAFÍAS
+
+  // ==========================================
+// GALERÍA DE FOTOGRAFÍAS Y VIDEOS
 // ==========================================
 
 const modal = $("galleryModal");
 const galleryImage = $("galleryImage");
 
+let galleryVideo = document.createElement("video");
+let galleryMedia = [];
+let currentImage = 0;
+
+// Configuración del reproductor
+galleryVideo.id = "galleryVideo";
+galleryVideo.controls = true;
+galleryVideo.playsInline = true;
+galleryVideo.preload = "metadata";
+galleryVideo.style.display = "none";
+
+// Colocar el video junto a la fotografía
+galleryImage.insertAdjacentElement("afterend", galleryVideo);
+
+
+// Detener el video cuando cambiamos de elemento
+function stopGalleryVideo() {
+  galleryVideo.pause();
+  galleryVideo.removeAttribute("src");
+  galleryVideo.load();
+}
+
+
+// Abrir galería
 function openGallery(productId) {
 
   currentProduct = products.find(
     product => String(product.id) === String(productId)
   );
 
-  if (!currentProduct || !currentProduct.images.length) return;
+  if (!currentProduct) return;
+
+  const images = Array.isArray(currentProduct.images)
+    ? currentProduct.images
+    : [];
+
+  const videos = Array.isArray(currentProduct.videos)
+    ? currentProduct.videos
+    : [];
+
+  // Unir fotografías y videos en una sola galería
+  galleryMedia = [
+    ...images.map(url => ({
+      type: "image",
+      url
+    })),
+
+    ...videos.map(url => ({
+      type: "video",
+      url
+    }))
+  ];
+
+  if (!galleryMedia.length) return;
 
   currentImage = 0;
 
@@ -336,15 +391,36 @@ function openGallery(productId) {
   modal?.classList.add("open");
 }
 
+
+// Mostrar fotografía o video
 function showGalleryImage() {
 
-  if (!currentProduct) return;
+  if (!currentProduct || !galleryMedia.length) return;
 
-  galleryImage.src = currentProduct.images[currentImage];
+  const media = galleryMedia[currentImage];
 
-  galleryImage.alt = currentProduct.name;
+  stopGalleryVideo();
+
+  if (media.type === "image") {
+
+    galleryVideo.style.display = "none";
+    galleryImage.style.display = "block";
+
+    galleryImage.src = media.url;
+    galleryImage.alt = currentProduct.name;
+
+  } else {
+
+    galleryImage.style.display = "none";
+    galleryVideo.style.display = "block";
+
+    galleryVideo.src = media.url;
+    galleryVideo.load();
+  }
 }
 
+
+// Abrir galería al tocar la fotografía del producto
 $("productList")?.addEventListener("click", event => {
 
   const image = event.target.closest("[data-gallery]");
@@ -354,31 +430,45 @@ $("productList")?.addEventListener("click", event => {
   }
 });
 
+
+// Cerrar galería
 $("closeGallery")?.addEventListener("click", () => {
+
+  stopGalleryVideo();
+
   modal?.classList.remove("open");
+
+  galleryImage.style.display = "block";
+  galleryVideo.style.display = "none";
+
+  currentProduct = null;
+  galleryMedia = [];
 });
 
+
+// Botón anterior
 $("previousImage")?.addEventListener("click", () => {
 
-  if (!currentProduct) return;
+  if (!galleryMedia.length) return;
 
   currentImage =
-    (currentImage - 1 + currentProduct.images.length) %
-    currentProduct.images.length;
+    (currentImage - 1 + galleryMedia.length) %
+    galleryMedia.length;
 
   showGalleryImage();
 });
 
+
+// Botón siguiente
 $("nextImage")?.addEventListener("click", () => {
 
-  if (!currentProduct) return;
+  if (!galleryMedia.length) return;
 
   currentImage =
-    (currentImage + 1) % currentProduct.images.length;
+    (currentImage + 1) % galleryMedia.length;
 
   showGalleryImage();
 });
-
 
 // ==========================================
 // CARRITO
