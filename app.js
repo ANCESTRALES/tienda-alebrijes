@@ -27,12 +27,14 @@ const manualProducts = [
     width: "15 cm",
     material: "Madera",
     category: "caninos",
+    status: "available",
     images: [
       "imagenes/Zorro/ZORRO.jpeg",
       "imagenes/Zorro/Zorro5.jpeg",
       "imagenes/Zorro/Zorro6.jpeg",
       "imagenes/Zorro/Zorro7.jpeg"
-    ]
+    ],
+    videos: []
   },
   {
     id: 2,
@@ -44,12 +46,14 @@ const manualProducts = [
     width: "15 cm",
     material: "Madera",
     category: "salvajes",
+    status: "available",
     images: [
       "imagenes/Tapir/Tapir.jpeg",
       "imagenes/Tapir/Tapir4.jpeg",
       "imagenes/Tapir/Tapir2.jpeg",
       "imagenes/Tapir/Tapir3.jpeg"
-    ]
+    ],
+    videos: []
   },
   {
     id: 3,
@@ -61,12 +65,14 @@ const manualProducts = [
     width: "15 cm",
     material: "Madera",
     category: "salvajes",
+    status: "available",
     images: [
       "imagenes/Gorila/Gorila.jpeg",
       "imagenes/Gorila/Gorila1.jpeg",
       "imagenes/Gorila/Gorila2.jpeg",
       "imagenes/Gorila/Gorila3.jpeg"
-    ]
+    ],
+    videos: []
   },
   {
     id: 4,
@@ -78,10 +84,12 @@ const manualProducts = [
     width: "15 cm",
     material: "Madera",
     category: "felinos",
+    status: "available",
     images: [
       "imagenes/Jaguar/Jaguar.jpeg",
       "imagenes/Jaguar/Jaguar2.jpeg"
-    ]
+    ],
+    videos: []
   }
 ];
 
@@ -91,7 +99,6 @@ const manualProducts = [
 // ==========================================
 
 let products = [...manualProducts];
-
 let cart = [];
 
 try {
@@ -104,12 +111,12 @@ let currentProduct = null;
 let currentImage = 0;
 let currentSlide = 0;
 
+const $ = id => document.getElementById(id);
+
 
 // ==========================================
 // FUNCIONES AUXILIARES
 // ==========================================
-
-const $ = id => document.getElementById(id);
 
 const normalize = value =>
   String(value || "")
@@ -146,50 +153,55 @@ async function loadProducts() {
     container.innerHTML = "<p>Cargando nuestros alebrijes...</p>";
   }
 
-  const { data, error } = await db
-    .from("products")
-    .select("*")
-    .in("status", ["available", "unavailable"])
-    .order("created_at", { ascending: false });
+  try {
 
-  if (error) {
+    const { data, error } = await db
+      .from("products")
+      .select("*")
+      .in("status", ["available", "unavailable"])
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw error;
+    }
+
+    if (!Array.isArray(data) || data.length === 0) {
+      console.warn("Supabase no devolvió productos. Mostrando respaldo.");
+      products = [...manualProducts];
+    } else {
+
+      products = data.map(product => ({
+        ...product,
+        price: Number(product.price || 0),
+        images: Array.isArray(product.images)
+          ? product.images
+          : [],
+        videos: Array.isArray(product.videos)
+          ? product.videos
+          : [],
+        height: product.height || "",
+        length: product.length || "",
+        width: product.width || ""
+      }));
+
+    }
+
+  } catch (error) {
+
     console.error("Error al cargar productos:", error);
-
     products = [...manualProducts];
 
-    renderFilterOptions();
-    renderProducts();
-
-    return;
   }
-
-  products = data.map(product => ({
-  ...product,
-
-  price: Number(product.price || 0),
-
-  images: Array.isArray(product.images)
-    ? product.images
-    : [],
-
-  videos: Array.isArray(product.videos)
-    ? product.videos
-    : [],
-
-  height: product.height || "",
-  length: product.length || "",
-  width: product.width || ""
-}));
 
   renderFilterOptions();
   renderProducts();
 
-  console.log("Productos cargados desde Supabase:", products.length);
+  console.log("Productos cargados:", products.length);
 }
 
 
 // ==========================================
-// CARGAR OPCIONES DE FILTROS
+// OPCIONES DE FILTROS
 // ==========================================
 
 function renderFilterOptions() {
@@ -237,12 +249,11 @@ function renderFilterOptions() {
 
 
 // ==========================================
-// MOSTRAR CATÁLOGO Y FILTRAR PRODUCTOS
+// MOSTRAR CATÁLOGO
 // ==========================================
 
- 
-     
 function renderProducts() {
+
   const container = $("productList");
 
   if (!container) return;
@@ -251,6 +262,7 @@ function renderProducts() {
   const material = $("materialFilter")?.value || "";
 
   const filteredProducts = products.filter(product => {
+
     const matchesCategory =
       !category ||
       normalize(product.category) === normalize(category);
@@ -260,14 +272,17 @@ function renderProducts() {
       normalize(product.material) === normalize(material);
 
     return matchesCategory && matchesMaterial;
+
   });
 
   if (filteredProducts.length === 0) {
+
     container.innerHTML = `
       <p class="no-products">
         No encontramos piezas con esos filtros.
       </p>
     `;
+
     return;
   }
 
@@ -307,22 +322,22 @@ function renderProducts() {
 
         <strong>${formatPrice(product.price)}</strong>
 
-${available ? `
-  <button class="add-cart-button" data-add-cart="${escapeHTML(product.id)}">
-    Agregar al carrito
-  </button>
-` : `
-  <p class="sold-out-message">Esta pieza no está disponible</p>
-`}
+        ${available ? `
+          <button class="add-cart-button" data-add-cart="${escapeHTML(product.id)}">
+            Agregar al carrito
+          </button>
+        ` : `
+          <p class="sold-out-message">Esta pieza no está disponible</p>
+        `}
 
       </article>
     `;
+
   }).join("");
 }
 
 
-
-  // ==========================================
+// ==========================================
 // GALERÍA DE FOTOGRAFÍAS Y VIDEOS
 // ==========================================
 
@@ -331,35 +346,37 @@ const galleryImage = $("galleryImage");
 
 let galleryVideo = document.createElement("video");
 let galleryMedia = [];
-let currentImage = 0;
 
-// Configuración del reproductor
 galleryVideo.id = "galleryVideo";
 galleryVideo.controls = true;
 galleryVideo.playsInline = true;
 galleryVideo.preload = "metadata";
 galleryVideo.style.display = "none";
 
-// Colocar el video junto a la fotografía
-galleryImage.insertAdjacentElement("afterend", galleryVideo);
+// Insertar video solamente si existe la fotografía de la galería.
+if (galleryImage && galleryImage.parentNode) {
+  galleryImage.insertAdjacentElement("afterend", galleryVideo);
+}
 
 
-// Detener el video cuando cambiamos de elemento
 function stopGalleryVideo() {
+
   galleryVideo.pause();
   galleryVideo.removeAttribute("src");
   galleryVideo.load();
+
 }
 
 
 // Abrir galería
+
 function openGallery(productId) {
 
   currentProduct = products.find(
     product => String(product.id) === String(productId)
   );
 
-  if (!currentProduct) return;
+  if (!currentProduct || !modal || !galleryImage) return;
 
   const images = Array.isArray(currentProduct.images)
     ? currentProduct.images
@@ -369,8 +386,8 @@ function openGallery(productId) {
     ? currentProduct.videos
     : [];
 
-  // Unir fotografías y videos en una sola galería
   galleryMedia = [
+
     ...images.map(url => ({
       type: "image",
       url
@@ -380,6 +397,7 @@ function openGallery(productId) {
       type: "video",
       url
     }))
+
   ];
 
   if (!galleryMedia.length) return;
@@ -388,14 +406,17 @@ function openGallery(productId) {
 
   showGalleryImage();
 
-  modal?.classList.add("open");
+  modal.classList.add("open");
+
 }
 
 
 // Mostrar fotografía o video
+
 function showGalleryImage() {
 
   if (!currentProduct || !galleryMedia.length) return;
+  if (!galleryImage) return;
 
   const media = galleryMedia[currentImage];
 
@@ -416,11 +437,14 @@ function showGalleryImage() {
 
     galleryVideo.src = media.url;
     galleryVideo.load();
+
   }
+
 }
 
 
-// Abrir galería al tocar la fotografía del producto
+// Abrir galería al tocar fotografías
+
 $("productList")?.addEventListener("click", event => {
 
   const image = event.target.closest("[data-gallery]");
@@ -428,25 +452,32 @@ $("productList")?.addEventListener("click", event => {
   if (image) {
     openGallery(image.dataset.gallery);
   }
+
 });
 
 
 // Cerrar galería
+
 $("closeGallery")?.addEventListener("click", () => {
 
   stopGalleryVideo();
 
   modal?.classList.remove("open");
 
-  galleryImage.style.display = "block";
+  if (galleryImage) {
+    galleryImage.style.display = "block";
+  }
+
   galleryVideo.style.display = "none";
 
   currentProduct = null;
   galleryMedia = [];
+
 });
 
 
 // Botón anterior
+
 $("previousImage")?.addEventListener("click", () => {
 
   if (!galleryMedia.length) return;
@@ -456,10 +487,12 @@ $("previousImage")?.addEventListener("click", () => {
     galleryMedia.length;
 
   showGalleryImage();
+
 });
 
 
 // Botón siguiente
+
 $("nextImage")?.addEventListener("click", () => {
 
   if (!galleryMedia.length) return;
@@ -468,7 +501,9 @@ $("nextImage")?.addEventListener("click", () => {
     (currentImage + 1) % galleryMedia.length;
 
   showGalleryImage();
+
 });
+
 
 // ==========================================
 // CARRITO
@@ -479,7 +514,9 @@ function saveCart() {
   localStorage.setItem("alebrijesCart", JSON.stringify(cart));
 
   renderCart();
+
 }
+
 
 function renderCart() {
 
@@ -488,7 +525,9 @@ function renderCart() {
   if (!container) return;
 
   container.innerHTML = cart.length
+
     ? cart.map(product => `
+
       <div class="cart-item">
 
         <img
@@ -518,9 +557,13 @@ function renderCart() {
           </button>
 
         </div>
+
       </div>
+
     `).join("")
+
     : "<p>Tu carrito está vacío 🛒</p>";
+
 
   const subtotal = cart.reduce(
     (sum, product) =>
@@ -529,20 +572,30 @@ function renderCart() {
   );
 
   const count = cart.reduce(
-    (sum, product) => sum + Number(product.quantity),
+    (sum, product) =>
+      sum + Number(product.quantity),
     0
   );
 
   const shipping = 150;
 
-  $("cartCount").textContent = count;
+  if ($("cartCount")) {
+    $("cartCount").textContent = count;
+  }
 
-  $("subtotal").textContent = formatPrice(subtotal);
+  if ($("subtotal")) {
+    $("subtotal").textContent = formatPrice(subtotal);
+  }
 
-  $("shippingCost").textContent = formatPrice(shipping);
+  if ($("shippingCost")) {
+    $("shippingCost").textContent = formatPrice(shipping);
+  }
 
-  $("total").textContent =
-    formatPrice(subtotal + (cart.length ? shipping : 0));
+  if ($("total")) {
+    $("total").textContent =
+      formatPrice(subtotal + (cart.length ? shipping : 0));
+  }
+
 }
 
 
@@ -567,17 +620,22 @@ $("productList")?.addEventListener("click", event => {
   );
 
   if (existing) {
+
     existing.quantity++;
+
   } else {
+
     cart.push({
       ...product,
       quantity: 1
     });
+
   }
 
   saveCart();
 
   alert("¡Producto agregado al carrito! 🛒");
+
 });
 
 
@@ -598,6 +656,7 @@ $("cartItems")?.addEventListener("click", event => {
     );
 
     if (product) product.quantity++;
+
   }
 
   if (minus) {
@@ -611,11 +670,15 @@ $("cartItems")?.addEventListener("click", event => {
       product.quantity--;
 
       if (product.quantity <= 0) {
+
         cart = cart.filter(
           item => String(item.id) !== String(minus)
         );
+
       }
+
     }
+
   }
 
   if (remove) {
@@ -623,10 +686,13 @@ $("cartItems")?.addEventListener("click", event => {
     cart = cart.filter(
       item => String(item.id) !== String(remove)
     );
+
   }
 
   saveCart();
+
 });
+
 
 // ==========================================
 // ABRIR Y CERRAR FILTROS
@@ -636,30 +702,42 @@ const filterPanel = $("filterPanel");
 const filterOverlay = $("filterOverlay");
 
 $("openFilters")?.addEventListener("click", () => {
+
   filterPanel?.classList.add("open");
   filterOverlay?.classList.add("open");
+
 });
 
 $("closeFilters")?.addEventListener("click", () => {
+
   filterPanel?.classList.remove("open");
   filterOverlay?.classList.remove("open");
+
 });
 
 $("filterOverlay")?.addEventListener("click", () => {
+
   filterPanel?.classList.remove("open");
   filterOverlay?.classList.remove("open");
+
 });
 
 $("applyFilters")?.addEventListener("click", () => {
+
   renderProducts();
+
   filterPanel?.classList.remove("open");
   filterOverlay?.classList.remove("open");
+
 });
 
 $("clearFilters")?.addEventListener("click", () => {
-  $("categoryFilter").value = "";
-  $("materialFilter").value = "";
+
+  if ($("categoryFilter")) $("categoryFilter").value = "";
+  if ($("materialFilter")) $("materialFilter").value = "";
+
   renderProducts();
+
 });
 
 
@@ -699,6 +777,7 @@ if ($("heroImage")) {
     $("heroImage").src = slides[currentSlide];
 
   }, 4000);
+
 }
 
 
@@ -710,9 +789,12 @@ $("destination")?.addEventListener("input", event => {
 
   const message = $("shippingMessage");
 
+  if (!message) return;
+
   message.textContent = /^\d{5}$/.test(event.target.value)
     ? "Costo de envío estimado: $150 MXN (demostración)"
     : "Ingresa un código postal de 5 dígitos.";
+
 });
 
 
@@ -722,7 +804,7 @@ $("destination")?.addEventListener("input", event => {
 
 $("checkoutButton")?.addEventListener("click", () => {
 
-  const postalCode = $("destination").value;
+  const postalCode = $("destination")?.value || "";
 
   if (!cart.length) {
     alert("Tu carrito está vacío.");
@@ -738,6 +820,7 @@ $("checkoutButton")?.addEventListener("click", () => {
     "¡Excelente! Tu pedido está listo para el siguiente paso. " +
     "Todavía falta conectar el sistema de pagos y los envíos."
   );
+
 });
 
 
