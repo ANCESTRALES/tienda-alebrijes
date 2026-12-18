@@ -323,23 +323,18 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
-  width: auto;
-  min-height: 52px;
-  padding: 10px 22px;
-  box-sizing: border-box;
+  width: 58px;
+  height: 52px;
+  padding: 0;
 
   background: #d5b477;
   color: #282c26;
   border: 1px solid #c4a365;
   border-radius: 12px;
 
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-size: 30px;
   text-decoration: none;
-  white-space: nowrap;
 
   box-shadow: 0 4px 12px rgba(0,0,0,.10);
   transition: all .25s ease;
@@ -351,14 +346,8 @@ footer {
 }
 
 .resume-database-btn:active {
-  transform: scale(.98);
+  transform: scale(.95);
 }
-
-.resume-database-btn .heart {
-  font-size: 27px;
-  line-height: 1;
-}
-
 
 
 }
