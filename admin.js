@@ -528,6 +528,8 @@ async function editProduct(id) {
   $("status").value = product.status || "available";
   $("imageUrls").value = (product.images || []).join("\n");
   $("photos").value = "";
+  $("videoUrls").value = (product.videos || []).join("\n");
+  $("videos").value = "";
 
   $("formTitle").textContent = "Editar alebrije";
   $("saveButton").textContent = "Actualizar producto";
@@ -580,8 +582,12 @@ $("productsList").addEventListener("click", event => {
 
 function resetForm() {
   $("productForm").reset();
+
   $("productId").value = "";
   $("imageUrls").value = "";
+  $("videoUrls").value = "";
+  $("videos").value = "";
+
   $("formTitle").textContent = "Agregar alebrije";
   $("saveButton").textContent = "Guardar producto";
 }
