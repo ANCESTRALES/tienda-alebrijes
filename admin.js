@@ -443,21 +443,30 @@ $("productForm").addEventListener("submit", async event => {
       .filter(Boolean);
 
     const files = Array.from($("photos").files);
+const videoFiles = Array.from($("videos").files);
 
-    const newImages = await uploadPhotos(files);
+const newImages = await uploadPhotos(files);
+const newVideos = await uploadVideos(videoFiles);
+
+const videos = $("videoUrls").value
+  .split("\n")
+  .map(url => url.trim())
+  .filter(Boolean);
 
     const product = {
-      name: $("name").value.trim(),
-      description: $("description").value.trim(),
-      price: Number($("price").value),
-      height: $("height").value.trim(),
-      length: $("length").value.trim(),
-      width: $("width").value.trim(),
-      material: $("material").value,
-      category: $("category").value,
-      status: $("status").value,
-      images: [...images, ...newImages]
-    };
+  name: $("name").value.trim(),
+  description: $("description").value.trim(),
+  price: Number($("price").value),
+  height: $("height").value.trim(),
+  length: $("length").value.trim(),
+  width: $("width").value.trim(),
+  material: $("material").value,
+  category: $("category").value,
+  status: $("status").value,
+
+  images: [...images, ...newImages],
+  videos: [...videos, ...newVideos]
+};
 
     if (!product.material || !product.category) {
       throw new Error("Selecciona un material y una categoría.");
