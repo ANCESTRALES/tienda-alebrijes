@@ -376,6 +376,53 @@ async function uploadPhotos(files) {
   return urls;
 }
 
+
+
+// ==========================================
+// SUBIR VIDEOS
+// ==========================================
+
+async function uploadVideos(files) {
+  const urls = [];
+
+  for (const file of files) {
+    if (!file.type.startsWith("video/")) {
+      throw new Error("Selecciona solamente archivos de video.");
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const path =
+      currentUser.id + "/" + Date.now() + "-" +
+      Math.random().toString(36).slice(2) + "-" + safeName;
+
+    const { error } = await db.storage
+      .from("product-videos")
+      .upload(path, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) throw error;
+
+    const { data } = db.storage
+      .from("product-videos")
+      .getPublicUrl(path);
+
+    urls.push(data.publicUrl);
+  }
+
+  return urls;
+}
+
+
+
+
+
+
+
+
+
 // ==========================================
 // GUARDAR PRODUCTO
 // ==========================================
