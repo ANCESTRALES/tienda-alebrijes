@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,24 +8,56 @@
   <!-- ICONO DE LA MARCA -->
   <link rel="icon" type="image/jpeg" href="imagenes/LOGO.jpeg">
 
-  <!-- TÍTULO Y SEO -->
+  <!-- IDENTIDAD Y SEO -->
   <title>Ancestrales | Alebrijes y Artesanías de Oaxaca</title>
 
-  <meta name="description" content="Ancestrales: descubre alebrijes y artesanías de Oaxaca, México. Piezas únicas de arte popular mexicano llenas de color y tradición.">
+  <meta name="description" content="Visita Ancestrales, tienda de alebrijes y artesanías de Oaxaca, México. Descubre piezas artesanales únicas llenas de arte, cultura y tradición.">
 
   <meta name="author" content="Ancestrales Alebrijes">
   <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
 
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- URL OFICIAL -->
   <link rel="canonical" href="https://ancestrales.github.io/tienda-alebrijes/">
 
   <!-- REDES SOCIALES -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ancestrales">
   <meta property="og:title" content="Ancestrales | Alebrijes y Artesanías de Oaxaca">
-  <meta property="og:description" content="">
+  <meta property="og:description" content="Conoce Ancestrales y descubre alebrijes y artesanías únicas de Oaxaca. Arte, cultura y tradición mexicana.">
   <meta property="og:image" content="https://ancestrales.github.io/tienda-alebrijes/imagenes/LOGO.jpeg">
   <meta property="og:url" content="https://ancestrales.github.io/tienda-alebrijes/">
   <meta property="og:locale" content="es_MX">
 
+  <!-- DATOS ESTRUCTURADOS PARA GOOGLE -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Ancestrales",
+    "alternateName": "Ancestrales Alebrijes",
+    "description": "Tienda de alebrijes y artesanías de Oaxaca, México. Arte, cultura y tradición mexicana.",
+    "url": "https://ancestrales.github.io/tienda-alebrijes/",
+    "logo": "https://ancestrales.github.io/tienda-alebrijes/imagenes/LOGO.jpeg",
+    "image": "https://ancestrales.github.io/tienda-alebrijes/imagenes/LOGO.jpeg",
+    "email": "ancestrales863@gmail.com",
+    "telephone": "+529514002767",
+    "sameAs": [
+      "https://www.instagram.com/isonalebrijes/",
+      "https://www.facebook.com/share/1CmfdqJDRj/",
+      "https://www.tiktok.com/@ancestrales.alebrijes"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Oaxaca",
+      "addressCountry": "MX"
+    }
+  }
+  </script>
+
+  <!-- ESTILOS -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -59,7 +92,9 @@
         <h1>Descubre piezas únicas</h1>
 
         <p>
-          
+          Conoce Ancestrales y descubre la magia del arte
+          popular mexicano a través de nuestros alebrijes
+          y artesanías de Oaxaca.
         </p>
 
         <a href="#catalogo" class="main-button">
@@ -122,15 +157,14 @@
       <label for="categoryFilter">Categoría</label>
 
       <select id="categoryFilter">
-  <option value="">Todas las categorías</option>
-</select>
+        <option value="">Todas las categorías</option>
+      </select>
 
       <label for="materialFilter">Material</label>
 
-
-<select id="materialFilter">
-  <option value="">Todos los materiales</option>
-</select>
+      <select id="materialFilter">
+        <option value="">Todos los materiales</option>
+      </select>
 
     </div>
 
@@ -256,8 +290,11 @@
 
   </footer>
 
+  <!-- CONEXIÓN SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
+
+  <!-- JAVASCRIPT DE LA TIENDA -->
+  <script src="app.js"></script>
 
 </body>
 </html>
