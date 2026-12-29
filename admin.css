@@ -364,4 +364,27 @@ footer {
 }
 
 
+.password-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-container input {
+  flex: 1;
+}
+
+
+/* =================================
+   visualizar o ocultar contraseña
+================================= */
+
+.password-container button {
+  cursor: pointer;
+  padding: 10px;
+}
+
+
+
+
 }
