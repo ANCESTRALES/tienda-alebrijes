@@ -603,35 +603,29 @@ $("refreshButton").addEventListener("click", async () => {
 
 
 
-const togglePassword = document.getElementById("togglePassword");
-const passwordInput = document.getElementById("password");
+
+ // ==========================================
+ // MOSTRAR U OCULTAR CONTRASEÑA
+ // ==========================================
+
+const togglePassword = $("togglePassword");
+const passwordInput = $("password");
 
 togglePassword.addEventListener("click", () => {
-  const isPassword = passwordInput.type === "password";
 
-  passwordInput.type = isPassword ? "text" : "password";
-
-  togglePassword.textContent = isPassword ? "🙈" : "👁️";
-
-  togglePassword.setAttribute(
-    "aria-label",
-    isPassword ? "Ocultar contraseña" : "Mostrar contraseña"
-  );
-});
-
-
-
-
-const togglePassword = document.getElementById("togglePassword");
-const passwordInput = document.getElementById("password");
-
-togglePassword.addEventListener("click", () => {
   const mostrar = passwordInput.type === "password";
 
   passwordInput.type = mostrar ? "text" : "password";
 
   togglePassword.textContent = mostrar ? "🙈" : "👁️";
+
+  togglePassword.setAttribute(
+    "aria-label",
+    mostrar ? "Ocultar contraseña" : "Mostrar contraseña"
+  );
+
 });
+
 
 
 
