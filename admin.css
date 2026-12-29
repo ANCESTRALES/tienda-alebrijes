@@ -313,6 +313,7 @@ footer {
   .option-control button {
     width: 100%;
   }
+}
 
 /* =================================
    VIDEOS DEL PRODUCTO
@@ -375,20 +376,13 @@ footer {
 }
 
 
+
 /* =================================
-   visualizar o ocultar contraseña
+   OJITO PARA VER CONTRASEÑA
 ================================= */
-
-.password-container button {
-  cursor: pointer;
-  padding: 10px;
-}
-
 
 .password-container {
   position: relative;
-  display: flex;
-  align-items: center;
   width: 100%;
 }
 
@@ -410,6 +404,11 @@ footer {
   font-size: 22px;
   color: #75452f;
 }
+
+.password-toggle:hover {
+  background: transparent;
+}
+
 
 
 
