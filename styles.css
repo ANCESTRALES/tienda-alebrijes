@@ -1260,3 +1260,31 @@ nav a {
   }
 
 }
+
+
+
+
+
+/* PRUEBA VISUAL ANCESTRALES */
+
+@media screen and (min-width: 901px) {
+
+  #catalogo {
+    background: #ffe5e5 !important;
+  }
+
+  #productList {
+    display: grid !important;
+    grid-template-columns: repeat(2, 180px) !important;
+    justify-content: center !important;
+    gap: 15px !important;
+  }
+
+  #productList .product img {
+    height: 100px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+  }
+
+}
+
