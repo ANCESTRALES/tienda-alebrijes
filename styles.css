@@ -1179,3 +1179,76 @@ nav a {
 }
 
 
+
+
+/* =========================================
+   AJUSTE DEFINITIVO PARA LAPTOP Y PC
+========================================= */
+
+@media screen and (min-width: 901px) {
+
+  body .catalog {
+    width: 100% !important;
+    max-width: 1250px !important;
+    margin: 0 auto !important;
+    padding: 35px 35px !important;
+  }
+
+  body .products {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+
+  body .product {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-bottom: 10px !important;
+    border-radius: 8px !important;
+  }
+
+  body .product img {
+    width: 100% !important;
+    height: 155px !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    padding: 5px !important;
+    background: #fffdf9 !important;
+  }
+
+  body .product h3 {
+    font-size: 14px !important;
+    margin: 8px 10px !important;
+  }
+
+  body .product p {
+    font-size: 11px !important;
+    margin: 7px 10px !important;
+  }
+
+  body .product strong {
+    font-size: 15px !important;
+    margin: 7px 10px !important;
+  }
+
+  body .product-measures {
+    font-size: 11px !important;
+  }
+
+  body .catalog-heading h2 {
+    font-size: 27px !important;
+  }
+
+}
+
+/* TABLETS Y CELULARES SIN CAMBIOS */
+
+@media screen and (max-width: 900px) {
+  body .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+
