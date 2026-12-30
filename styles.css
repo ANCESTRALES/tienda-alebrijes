@@ -1,7 +1,4 @@
-
-/* =========================================
-   ANCESTRALES - ESTILOS GENERALES
-========================================= */
+/* ========================================= ANCESTRALES - ESTILOS GENERALES ========================================= */
 
 * {
   margin: 0;
@@ -25,7 +22,10 @@ img {
   max-width: 100%;
 }
 
-button, a, select, input {
+button,
+a,
+select,
+input {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -34,10 +34,7 @@ button {
   border: none;
 }
 
-
-/* =========================================
-   ENCABEZADO
-========================================= */
+/* ========================================= ENCABEZADO ========================================= */
 
 .header {
   background: #292522;
@@ -73,8 +70,7 @@ nav a:hover {
   color: #e7bd87;
 }
 
-/* Carrito completamente oculto */
-
+/* Carrito completamente oculto por el momento. */
 #cartButton,
 #cartPanel,
 .cart-button,
@@ -82,10 +78,7 @@ nav a:hover {
   display: none !important;
 }
 
-
-/* =========================================
-   PORTADA
-========================================= */
+/* ========================================= PORTADA ========================================= */
 
 .hero {
   height: 460px;
@@ -99,7 +92,7 @@ nav a:hover {
   object-fit: cover;
   object-position: center;
   filter: brightness(55%);
-  transition: opacity .5s;
+  transition: opacity 0.5s;
 }
 
 .hero-text {
@@ -132,13 +125,10 @@ nav a:hover {
 }
 
 .main-button:hover {
-  opacity: .85;
+  opacity: 0.85;
 }
 
-
-/* =========================================
-   CATÁLOGO
-========================================= */
+/* ========================================= CATÁLOGO ========================================= */
 
 .catalog {
   width: 100%;
@@ -166,10 +156,7 @@ nav a:hover {
   font-size: 14px;
 }
 
-
-/* =========================================
-   BOTÓN DE FILTROS
-========================================= */
+/* ========================================= BOTÓN DE FILTROS ========================================= */
 
 .filter-button {
   display: inline-flex;
@@ -184,7 +171,7 @@ nav a:hover {
   font-size: 15px;
   font-weight: bold;
   flex-shrink: 0;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .filter-button:hover {
@@ -192,18 +179,11 @@ nav a:hover {
   transform: translateY(-2px);
 }
 
-
-/* =========================================
-   CUADRÍCULA DE PRODUCTOS
-   COMPUTADORAS Y LAPTOPS
-========================================= */
+/* ========================================= CUADRÍCULA DE PRODUCTOS ========================================= */
 
 #productList.products {
   display: grid !important;
-
-  /* Cinco productos por fila */
   grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-
   gap: 20px;
   width: 100%;
   align-items: start;
@@ -219,39 +199,28 @@ nav a:hover {
   box-shadow: 0 4px 15px #00000010;
   padding-bottom: 12px;
   text-align: left;
-  transition: transform .2s;
+  transition: transform 0.2s;
 }
 
 .product:hover {
   transform: translateY(-3px);
 }
 
-
-/* =========================================
-   FOTOGRAFÍAS DE PRODUCTOS
-========================================= */
+/* ========================================= FOTOGRAFÍAS DE PRODUCTOS ========================================= */
 
 #productList .product img {
   display: block;
   width: 100% !important;
-
-  /* Altura controlada para evitar imágenes enormes */
   height: 155px !important;
   max-height: 155px !important;
-
   object-fit: contain !important;
   object-position: center;
-
   background: #fffdf9;
   padding: 8px;
-
   cursor: zoom-in;
 }
 
-
-/* =========================================
-   INFORMACIÓN DE PRODUCTOS
-========================================= */
+/* ========================================= INFORMACIÓN DE PRODUCTOS ========================================= */
 
 .product h3 {
   font-size: 15px;
@@ -280,10 +249,7 @@ nav a:hover {
   line-height: 1.5;
 }
 
-
-/* =========================================
-   DISPONIBILIDAD
-========================================= */
+/* ========================================= DISPONIBILIDAD ========================================= */
 
 .product-status {
   display: inline-block;
@@ -310,21 +276,14 @@ nav a:hover {
   font-weight: 600;
 }
 
-
-/* =========================================
-   OCULTAR FUNCIONES DE COMPRA
-========================================= */
-
+/* Botones de compra ocultos; el catálogo es solo de exhibición. */
 .add-button,
 .add-cart-button,
 .whatsapp-button {
   display: none !important;
 }
 
-
-/* =========================================
-   PRODUCTOS SIN RESULTADOS
-========================================= */
+/* ========================================= PRODUCTOS SIN RESULTADOS ========================================= */
 
 .no-products {
   grid-column: 1 / -1;
@@ -333,19 +292,16 @@ nav a:hover {
   text-align: center;
 }
 
-
-/* =========================================
-   PANEL LATERAL DE FILTROS
-========================================= */
+/* ========================================= PANEL LATERAL DE FILTROS ========================================= */
 
 .filter-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.45);
+  background: rgba(0, 0, 0, 0.45);
   z-index: 39;
   opacity: 0;
   visibility: hidden;
-  transition: .3s;
+  transition: 0.3s;
 }
 
 .filter-overlay.open {
@@ -365,7 +321,7 @@ nav a:hover {
   padding: 25px;
   box-shadow: -5px 0 25px #0002;
   transform: translateX(105%);
-  transition: transform .35s ease;
+  transition: transform 0.35s ease;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -443,16 +399,13 @@ nav a:hover {
   width: 100%;
 }
 
-
-/* =========================================
-   GALERÍA DE FOTOGRAFÍAS Y VIDEOS
-========================================= */
+/* ========================================= GALERÍA DE FOTOGRAFÍAS Y VIDEOS ========================================= */
 
 .modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.93);
+  background: rgba(0, 0, 0, 0.93);
   z-index: 50;
   align-items: center;
   justify-content: center;
@@ -501,10 +454,7 @@ nav a:hover {
   background: black;
 }
 
-
-/* =========================================
-   PIE DE PÁGINA
-========================================= */
+/* ========================================= PIE DE PÁGINA ========================================= */
 
 .footer {
   background: #49352b;
@@ -540,7 +490,7 @@ nav a:hover {
   text-decoration: none;
   font-weight: bold;
   font-size: 14px;
-  transition: transform .2s;
+  transition: transform 0.2s;
 }
 
 .social:hover {
@@ -550,19 +500,15 @@ nav a:hover {
 .whatsapp {
   background: #25d366;
 }
-
 .instagram {
   background: #c13584;
 }
-
 .facebook {
   background: #1877f2;
 }
-
 .tiktok {
   background: #000;
 }
-
 .email {
   background: #704f21;
 }
@@ -570,17 +516,12 @@ nav a:hover {
 .copyright {
   font-size: 13px;
   margin-top: 30px;
-  opacity: .8;
+  opacity: 0.8;
 }
 
-
-/* =========================================
-   LAPTOPS MEDIANAS
-   4 PRODUCTOS POR FILA
-========================================= */
+/* ========================================= LAPTOPS MEDIANAS 4 PRODUCTOS POR FILA ========================================= */
 
 @media screen and (min-width: 901px) and (max-width: 1199px) {
-
   .catalog {
     padding: 35px 3%;
   }
@@ -594,17 +535,11 @@ nav a:hover {
     height: 155px !important;
     max-height: 155px !important;
   }
-
 }
 
-
-/* =========================================
-   COMPUTADORAS Y LAPTOPS GRANDES
-   5 PRODUCTOS POR FILA
-========================================= */
+/* ========================================= COMPUTADORAS GRANDES 5 PRODUCTOS POR FILA ========================================= */
 
 @media screen and (min-width: 1200px) {
-
   .catalog {
     max-width: 1500px;
     padding: 40px 35px;
@@ -619,16 +554,11 @@ nav a:hover {
     height: 155px !important;
     max-height: 155px !important;
   }
-
 }
 
-
-/* =========================================
-   TABLETS HORIZONTALES
-========================================= */
+/* ========================================= TABLETS HORIZONTALES ========================================= */
 
 @media screen and (min-width: 768px) and (max-width: 900px) {
-
   .catalog {
     padding: 40px 4%;
   }
@@ -646,20 +576,14 @@ nav a:hover {
   .product h3 {
     font-size: 13px;
   }
-
   .product p {
     font-size: 11px;
   }
-
 }
 
-
-/* =========================================
-   TABLETS VERTICALES
-========================================= */
+/* ========================================= TABLETS VERTICALES ========================================= */
 
 @media screen and (min-width: 601px) and (max-width: 767px) {
-
   .catalog {
     padding: 40px 4%;
   }
@@ -673,16 +597,11 @@ nav a:hover {
     height: 135px !important;
     max-height: 135px !important;
   }
-
 }
 
-
-/* =========================================
-   CELULARES
-========================================= */
+/* ========================================= CELULARES ========================================= */
 
 @media screen and (max-width: 600px) {
-
   .header {
     padding: 15px;
     flex-wrap: wrap;
@@ -692,11 +611,9 @@ nav a:hover {
   .logo {
     font-size: 21px;
   }
-
   nav {
     gap: 15px;
   }
-
   nav a {
     font-size: 14px;
   }
@@ -727,7 +644,6 @@ nav a:hover {
   .catalog-heading h2 {
     font-size: 23px;
   }
-
   .catalog-heading p {
     font-size: 12px;
   }
@@ -819,20 +735,14 @@ nav a:hover {
   .footer {
     padding: 35px 15px;
   }
-
 }
 
-
-/* =========================================
-   CELULARES MUY PEQUEÑOS
-========================================= */
+/* ========================================= CELULARES MUY PEQUEÑOS ========================================= */
 
 @media screen and (max-width: 360px) {
-
   .catalog-heading h2 {
     font-size: 20px;
   }
-
   .filter-button {
     padding: 9px;
   }
@@ -844,10 +754,7 @@ nav a:hover {
   .product h3 {
     font-size: 12px;
   }
-
   .product p {
     font-size: 10px;
   }
-
 }
-
