@@ -1265,27 +1265,73 @@ nav a {
 
 
 
-/* PRUEBA VISUAL ANCESTRALES */
 
+/* ==========================================
+   ANCESTRALES - DISTRIBUCIÓN DEFINITIVA
+========================================== */
+
+/* LAPTOPS Y COMPUTADORAS */
 @media screen and (min-width: 901px) {
 
-  #catalogo {
-    background: #ffe5e5 !important;
+  #catalogo.catalog {
+    width: 100% !important;
+    max-width: 1450px !important;
+    margin: 0 auto !important;
+    padding: 35px 25px !important;
   }
 
-  #productList {
+  #productList.products {
     display: grid !important;
-    grid-template-columns: repeat(2, 180px) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     justify-content: center !important;
-    gap: 15px !important;
+    gap: 18px !important;
+  }
+
+  #productList .product {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding-bottom: 10px !important;
   }
 
   #productList .product img {
-    height: 100px !important;
     width: 100% !important;
+    height: 150px !important;
+    max-height: 150px !important;
     object-fit: contain !important;
+    padding: 5px !important;
+    background: #fffdf9 !important;
   }
 
+  #productList .product h3 {
+    font-size: 14px !important;
+    margin: 8px 10px !important;
+  }
+
+  #productList .product p {
+    font-size: 11px !important;
+    margin: 6px 10px !important;
+  }
+
+  #productList .product strong {
+    font-size: 15px !important;
+    margin: 8px 10px !important;
+  }
 }
 
+/* TABLETS Y CELULARES */
+@media screen and (max-width: 900px) {
 
+  #productList.products {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #productList .product img {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
