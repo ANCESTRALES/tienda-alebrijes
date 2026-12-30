@@ -1153,102 +1153,110 @@ nav a {
 
 }
 
-/* LAPTOPS Y MONITORES GRANDES */
 
-@media (min-width: 1200px) {
-
-  .products {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .product img {
-    height: 180px;
-  }
-
-}
-
-/* CELULARES: CONSERVAR DISEÑO ACTUAL */
-
-@media (max-width: 900px) {
-
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-}
-
-
-
-
-/* =========================================
-   AJUSTE DEFINITIVO PARA LAPTOP Y PC
-========================================= */
+/* ==========================================
+   ANCESTRALES - DISEÑO COMPACTO PARA LAPTOP
+========================================== */
 
 @media screen and (min-width: 901px) {
 
-  body .catalog {
-    width: 100% !important;
+  /* Reducir ancho general del catálogo */
+  #catalogo.catalog {
     max-width: 1250px !important;
-    margin: 0 auto !important;
-    padding: 35px 35px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 35px 30px !important;
   }
 
-  body .products {
+  /* Distribución de productos */
+  #productList.products {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 16px !important;
-    width: 100% !important;
+    align-items: start !important;
   }
 
-  body .product {
+  /* Tarjetas */
+  #productList .product {
     width: 100% !important;
     min-width: 0 !important;
-    padding-bottom: 10px !important;
-    border-radius: 8px !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 9px !important;
+    padding-bottom: 12px !important;
   }
 
-  body .product img {
+  /* Fotografías */
+  #productList .product img {
+    display: block !important;
     width: 100% !important;
-    height: 155px !important;
-    min-height: 0 !important;
+    height: 165px !important;
+    max-height: 165px !important;
     aspect-ratio: auto !important;
     object-fit: contain !important;
-    padding: 5px !important;
+    object-position: center !important;
+    padding: 7px !important;
     background: #fffdf9 !important;
   }
 
-  body .product h3 {
+  /* Nombre */
+  #productList .product h3 {
     font-size: 14px !important;
+    line-height: 1.3 !important;
+    margin: 9px 10px !important;
+  }
+
+  /* Descripciones */
+  #productList .product p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    margin: 7px 10px !important;
+  }
+
+  /* Disponibilidad */
+  #productList .product-status {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+    margin-left: 10px !important;
+  }
+
+  /* Medidas */
+  #productList .product-measures {
+    font-size: 10px !important;
+  }
+
+  /* Precio */
+  #productList .product strong {
+    font-size: 15px !important;
     margin: 8px 10px !important;
   }
 
-  body .product p {
-    font-size: 11px !important;
-    margin: 7px 10px !important;
-  }
-
-  body .product strong {
-    font-size: 15px !important;
-    margin: 7px 10px !important;
-  }
-
-  body .product-measures {
-    font-size: 11px !important;
-  }
-
-  body .catalog-heading h2 {
+  /* Encabezado */
+  .catalog-heading h2 {
     font-size: 27px !important;
   }
 
+  .catalog-heading p {
+    font-size: 13px !important;
+  }
+
 }
 
-/* TABLETS Y CELULARES SIN CAMBIOS */
+/* ==========================================
+   TABLETS Y CELULARES
+   CONSERVAR DISEÑO DE DOS COLUMNAS
+========================================== */
 
 @media screen and (max-width: 900px) {
-  body .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+  #catalogo.catalog {
+    padding: 45px 5% !important;
   }
+
+  #productList.products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
 }
-
-
