@@ -1,19 +1,48 @@
+
+/* =========================================
+   ANCESTRALES - ESTILOS GENERALES
+========================================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #faf8f5;
   color: #292522;
+  overflow-x: hidden;
 }
+
+img {
+  max-width: 100%;
+}
+
+button, a, select, input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
 
 .header {
   background: #292522;
   color: white;
-  padding: 20px 6%;
+  padding: 18px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -37,23 +66,29 @@ nav {
 nav a {
   color: white;
   text-decoration: none;
+  font-size: 15px;
 }
 
-button {
-  cursor: pointer;
-  border: none;
+nav a:hover {
+  color: #e7bd87;
 }
 
-.cart-button {
-  padding: 12px 18px;
-  border-radius: 25px;
-  background: #e7bd87;
-  color: #292522;
-  font-weight: bold;
+/* Carrito completamente oculto */
+
+#cartButton,
+#cartPanel,
+.cart-button,
+.cart-panel {
+  display: none !important;
 }
+
+
+/* =========================================
+   PORTADA
+========================================= */
 
 .hero {
-  height: 480px;
+  height: 460px;
   position: relative;
   overflow: hidden;
 }
@@ -62,14 +97,16 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   filter: brightness(55%);
-  transition: opacity 0.5s;
+  transition: opacity .5s;
 }
 
 .hero-text {
   position: absolute;
   top: 50%;
   left: 10%;
+  right: 8%;
   transform: translateY(-50%);
   color: white;
 }
@@ -77,6 +114,10 @@ button {
 .hero-text h1 {
   font-size: clamp(32px, 5vw, 55px);
   margin: 15px 0 25px;
+}
+
+.hero-text p {
+  line-height: 1.6;
 }
 
 .main-button {
@@ -87,178 +128,336 @@ button {
   border-radius: 5px;
   text-decoration: none;
   font-weight: bold;
+  cursor: pointer;
 }
+
+.main-button:hover {
+  opacity: .85;
+}
+
+
+/* =========================================
+   CATÁLOGO
+========================================= */
 
 .catalog {
-  padding: 65px 7%;
-  text-align: center;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 55px 5%;
 }
 
-.catalog h2 {
-  font-size: 34px;
-  margin-bottom: 12px;
+.catalog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
 }
 
-.catalog > p {
+.catalog-heading h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #49352b;
+}
+
+.catalog-heading p {
   color: #777;
-  margin-bottom: 35px;
+  font-size: 14px;
 }
 
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
+
+/* =========================================
+   BOTÓN DE FILTROS
+========================================= */
+
+.filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  min-height: 44px;
+  background: #49352b;
+  color: white;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: .25s;
+}
+
+.filter-button:hover {
+  background: #704f3d;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   CUADRÍCULA DE PRODUCTOS
+   COMPUTADORAS Y LAPTOPS
+========================================= */
+
+#productList.products {
+  display: grid !important;
+
+  /* Cinco productos por fila */
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+
+  gap: 20px;
+  width: 100%;
+  align-items: start;
 }
 
 .product {
-  background: white;
-  border-radius: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
-  box-shadow: 0 4px 18px #00000010;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px #00000010;
+  padding-bottom: 12px;
   text-align: left;
-  padding-bottom: 20px;
+  transition: transform .2s;
 }
 
-.product img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
+.product:hover {
+  transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FOTOGRAFÍAS DE PRODUCTOS
+========================================= */
+
+#productList .product img {
+  display: block;
+  width: 100% !important;
+
+  /* Altura controlada para evitar imágenes enormes */
+  height: 155px !important;
+  max-height: 155px !important;
+
+  object-fit: contain !important;
+  object-position: center;
+
+  background: #fffdf9;
+  padding: 8px;
+
   cursor: zoom-in;
 }
 
-.product h3,
-.product p,
-.product strong {
-  display: block;
-  margin: 12px 15px;
+
+/* =========================================
+   INFORMACIÓN DE PRODUCTOS
+========================================= */
+
+.product h3 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 10px 12px;
+  color: #49352b;
 }
 
 .product p {
-  color: #777;
+  font-size: 12px;
   line-height: 1.5;
+  color: #777;
+  margin: 8px 12px;
 }
 
 .product strong {
+  display: block;
   color: #a45e34;
-  font-size: 20px;
+  font-size: 16px;
+  margin: 9px 12px;
 }
 
-.add-button {
-  margin: 5px 15px;
-  padding: 12px;
-  width: calc(100% - 30px);
-  background: #292522;
-  color: white;
-  border-radius: 5px;
+.product-measures {
+  font-size: 11px !important;
+  color: #74665d !important;
+  line-height: 1.5;
 }
 
-.add-button:hover,
-.main-button:hover {
-  opacity: 0.85;
+
+/* =========================================
+   DISPONIBILIDAD
+========================================= */
+
+.product-status {
+  display: inline-block;
+  padding: 5px 9px;
+  margin: 5px 12px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
-.cart-panel {
+.product-status.available {
+  background: #e5f3e8;
+  color: #27643a;
+}
+
+.product-status.unavailable {
+  background: #f5e8e5;
+  color: #b83225;
+}
+
+.sold-out-message {
+  color: #b83225 !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   OCULTAR FUNCIONES DE COMPRA
+========================================= */
+
+.add-button,
+.add-cart-button,
+.whatsapp-button {
+  display: none !important;
+}
+
+
+/* =========================================
+   PRODUCTOS SIN RESULTADOS
+========================================= */
+
+.no-products {
+  grid-column: 1 / -1;
+  padding: 45px 15px;
+  color: #777;
+  text-align: center;
+}
+
+
+/* =========================================
+   PANEL LATERAL DE FILTROS
+========================================= */
+
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 39;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.filter-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  cursor: pointer;
+}
+
+.filter-panel {
   position: fixed;
   top: 0;
-  right: -450px;
-  width: min(420px, 100%);
-  height: 100vh;
-  overflow-y: auto;
-  background: white;
-  z-index: 30;
-  padding: 25px;
-  box-shadow: -5px 0 20px #0002;
-  transition: right 0.3s;
-}
-
-.cart-panel.open {
   right: 0;
+  width: min(400px, 90%);
+  height: 100vh;
+  background: #fffdf9;
+  z-index: 40;
+  padding: 25px;
+  box-shadow: -5px 0 25px #0002;
+  transform: translateX(105%);
+  transition: transform .35s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
-.cart-heading {
+.filter-panel.open {
+  transform: translateX(0);
+}
+
+.filter-heading {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 25px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8ded4;
 }
 
-.cart-heading button,
-.modal-close {
+.filter-heading h2 {
+  font-size: 22px;
+  color: #49352b;
+}
+
+.filter-heading button {
   background: transparent;
   font-size: 25px;
+  color: #49352b;
 }
 
-.cart-item {
+.filter-content {
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: center;
-  border-bottom: 1px solid #eee;
-  padding: 15px 0;
+  padding-top: 25px;
 }
 
-.cart-item img {
-  width: 65px;
-  height: 65px;
-  object-fit: cover;
-  border-radius: 6px;
+.filter-content label {
+  font-weight: bold;
+  color: #49352b;
+  margin-top: 10px;
 }
 
-.cart-item-info {
-  flex: 1;
-}
-
-.cart-item-info p {
-  margin: 5px 0;
-}
-
-.remove-button {
-  color: #b33b3b;
-  background: transparent;
-  font-size: 13px;
-}
-
-.quantity-button {
-  padding: 5px 9px;
-  background: #eee;
-  border-radius: 4px;
-}
-
-.shipping {
-  margin-top: 25px;
-  display: grid;
-  gap: 10px;
-}
-
-.shipping input {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-.shipping p {
-  color: #777;
-  font-size: 13px;
-}
-
-.cart-total {
-  margin-top: 25px;
-  line-height: 2.2;
-}
-
-.cart-total .main-button {
+.filter-content select {
   width: 100%;
-  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #ded3c8;
+  border-radius: 8px;
+  background: white;
+  color: #49352b;
+  font-size: 15px;
 }
+
+.filter-content select:focus {
+  outline: none;
+  border-color: #b66c3e;
+}
+
+.filter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.clear-filters {
+  background: transparent;
+  border: 1px solid #b66c3e;
+  color: #a45e34;
+  padding: 13px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.filter-actions .main-button {
+  width: 100%;
+}
+
+
+/* =========================================
+   GALERÍA DE FOTOGRAFÍAS Y VIDEOS
+========================================= */
 
 .modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: #000e;
+  background: rgba(0,0,0,.93);
   z-index: 50;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 25px;
+  gap: 15px;
+  padding: 20px;
 }
 
 .modal.open {
@@ -268,13 +467,18 @@ button {
 .modal img {
   max-width: 75%;
   max-height: 80vh;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
 .modal button {
   background: white;
+  color: #292522;
   border-radius: 50%;
   padding: 12px;
+  min-width: 42px;
+  min-height: 42px;
   font-size: 18px;
 }
 
@@ -282,75 +486,37 @@ button {
   position: absolute;
   top: 20px;
   right: 25px;
-}
-
-footer {
-  text-align: center;
-  padding: 40px;
-  background: #292522;
+  background: transparent;
   color: white;
-  line-height: 2;
+  font-size: 28px;
+}
+
+#galleryVideo {
+  max-width: 75%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background: black;
 }
 
 
-@media (max-width: 600px) {
-  .header {
-    padding: 15px;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
 
-  nav {
-    gap: 12px;
-  }
-
-  .hero {
-    height: 380px;
-  }
-
-  .catalog {
-    padding: 45px 5%;
-  }
-
-  .modal {
-    gap: 8px;
-  }
-
-  .modal img {
-    max-width: 75%;
-  }
-}
-
-/* Ocultar el carrito de compras */
-.cart-button {
-  display: none !important;
-}
-
-.cart-panel {
-  display: none !important;
-}
-
-/* OCULTAR COMPLETAMENTE EL CARRITO */
-#cartButton,
-#cartPanel,
-.cart-button,
-.cart-panel {
-    display: none !important;
-    visibility: hidden !important;
-}
-
-
-/* SECCION DE CONTACTO Y REDES */
 .footer {
-  background: #49352B;
-  color: #FFFDF9;
+  background: #49352b;
+  color: #fffdf9;
   text-align: center;
   padding: 45px 20px;
-  margin-top: 50px;
+  margin-top: 40px;
+  line-height: 1.8;
 }
 
 .footer h2 {
-  color: #E6A36A;
+  color: #e6a36a;
   font-size: 28px;
   margin-bottom: 10px;
 }
@@ -366,13 +532,15 @@ footer {
 .social {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 12px 20px;
   border-radius: 30px;
   color: white;
   text-decoration: none;
   font-weight: bold;
-  transition: transform 0.2s;
+  font-size: 14px;
+  transition: transform .2s;
 }
 
 .social:hover {
@@ -380,20 +548,21 @@ footer {
 }
 
 .whatsapp {
-  background: #25D366;
+  background: #25d366;
 }
 
 .instagram {
-  background: #C13584;
+  background: #c13584;
 }
 
 .facebook {
-  background: #1877F2;
+  background: #1877f2;
 }
 
 .tiktok {
-  background: #000000;
+  background: #000;
 }
+
 .email {
   background: #704f21;
 }
@@ -401,937 +570,283 @@ footer {
 .copyright {
   font-size: 13px;
   margin-top: 30px;
-  opacity: 0.8;
+  opacity: .8;
 }
 
 
-/* BOTON WHATSAPP */
+/* =========================================
+   LAPTOPS MEDIANAS
+   4 PRODUCTOS POR FILA
+========================================= */
 
-.whatsapp-button {
-  display: block;
-  background: #25D366;
-  color: white;
-  text-align: center;
-  padding: 12px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 15px;
-}
+@media screen and (min-width: 901px) and (max-width: 1199px) {
 
-.whatsapp-button:hover {
-  background: #1DA851;
-}
-
-
-/* MODO CATALOGO: OCULTAR FUNCIONES DE COMPRA */
-.add-button {
-  display: none !important;
-}
-
-#cartButton,
-#cartPanel {
-  display: none !important;
-}
-
-
-/* CATÁLOGO SOLO CON IMÁGENES */
-.whatsapp-button,
-.add-button {
-  display: none !important;
-}
-
-
-.product-measures {
-  font-size: 14px;
-  color: #74665D;
-  margin: 8px 0;
-}
-
-
-
-
-
-
-/* =================================
-   FILTRO LATERAL - ANCESTRALES
-================================= */
-
-.catalog-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  gap: 15px;
-  margin-bottom: 35px;
-}
-
-.catalog-heading h2 {
-  margin-bottom: 10px;
-}
-
-.catalog-heading p {
-  color: #777;
-}
-
-.filter-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 12px 18px;
-  background: #49352B;
-  color: white;
-  border-radius: 30px;
-  font-size: 15px;
-  font-weight: bold;
-  transition: 0.25s;
-}
-
-.filter-button:hover {
-  background: #704f3d;
-  transform: translateY(-2px);
-}
-
-/* Fondo oscuro */
-
-.filter-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.45);
-  z-index: 39;
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.3s;
-}
-
-.filter-overlay.open {
-  opacity: 1;
-  visibility: visible;
-  cursor: pointer;
-}
-
-/* Panel lateral */
-
-.filter-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(400px, 90%);
-  height: 100vh;
-  background: #FFFDF9;
-  z-index: 40;
-  padding: 28px;
-  box-shadow: -5px 0 25px #0002;
-  transform: translateX(105%);
-  transition: transform 0.35s ease;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-
-.filter-panel.open {
-  transform: translateX(0);
-}
-
-.filter-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 25px;
-  border-bottom: 1px solid #e8ded4;
-}
-
-.filter-heading h2 {
-  font-size: 23px;
-  color: #49352B;
-}
-
-.filter-heading button {
-  background: transparent;
-  font-size: 25px;
-  color: #49352B;
-}
-
-.filter-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 28px;
-}
-
-.filter-content label {
-  font-weight: bold;
-  color: #49352B;
-  margin-top: 12px;
-}
-
-.filter-content select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ded3c8;
-  border-radius: 8px;
-  background: white;
-  color: #49352B;
-  font-size: 15px;
-  outline: none;
-}
-
-.filter-content select:focus {
-  border-color: #b66c3e;
-}
-
-.filter-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 30px;
-}
-
-.clear-filters {
-  background: transparent;
-  border: 1px solid #b66c3e;
-  color: #a45e34;
-  padding: 14px;
-  border-radius: 6px;
-  font-weight: bold;
-}
-
-.filter-actions .main-button {
-  width: 100%;
-  border: none;
-  cursor: pointer;
-}
-
-body.filters-open {
-  overflow: hidden;
-}
-
-/* Mensaje sin resultados */
-
-.no-products {
-  grid-column: 1 / -1;
-  padding: 45px 15px;
-  color: #777;
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-  .catalog-heading {
-    align-items: center;
+  .catalog {
+    padding: 35px 3%;
   }
 
-  .catalog-heading h2 {
-    font-size: 27px;
+  #productList.products {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px;
   }
 
-  .filter-button {
-    padding: 11px 14px;
+  #productList .product img {
+    height: 155px !important;
+    max-height: 155px !important;
+  }
+
+}
+
+
+/* =========================================
+   COMPUTADORAS Y LAPTOPS GRANDES
+   5 PRODUCTOS POR FILA
+========================================= */
+
+@media screen and (min-width: 1200px) {
+
+  .catalog {
+    max-width: 1500px;
+    padding: 40px 35px;
+  }
+
+  #productList.products {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 20px;
+  }
+
+  #productList .product img {
+    height: 155px !important;
+    max-height: 155px !important;
+  }
+
+}
+
+
+/* =========================================
+   TABLETS HORIZONTALES
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 900px) {
+
+  .catalog {
+    padding: 40px 4%;
+  }
+
+  #productList.products {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 13px;
+  }
+
+  #productList .product img {
+    height: 145px !important;
+    max-height: 145px !important;
+  }
+
+  .product h3 {
     font-size: 13px;
   }
 
-  .filter-panel {
-    width: 88%;
-    padding: 23px;
+  .product p {
+    font-size: 11px;
   }
+
 }
 
 
+/* =========================================
+   TABLETS VERTICALES
+========================================= */
 
-
-
-
-
-.brand-intro {
-  max-width: 850px;
-  margin: 60px auto;
-  padding: 20px;
-  text-align: center;
-  line-height: 1.8;
-}
-
-.brand-intro h2 {
-  color: #49352B;
-  margin-bottom: 15px;
-}
-
-.brand-intro p {
-  color: #292522;
-  margin-bottom: 12px;
-}
-
-
-
-/* =====================================
-   ANCESTRALES - OPTIMIZACIÓN MÓVIL
-===================================== */
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  overflow-x: hidden;
-}
-
-img {
-  max-width: 100%;
-}
-
-button, a, select, input {
-  -webkit-tap-highlight-color: transparent;
-}
-
-
-
-
-/* ENCABEZADO */
-/*
-.header {
-  padding: 15px 5%;
-  gap: 15px;
-}
-
-.logo {
-  font-size: clamp(19px, 5vw, 25px);
-}
-
-nav a {
-  padding: 8px 4px;
-}
-
-*/
-
-/* PORTADA */
-/*
-.hero {
-  min-height: 380px;
-  height: min(65vh, 520px);
-}
-
-.hero-text {
-  left: 6%;
-  right: 6%;
-}
-
-.hero-text h1 {
-  line-height: 1.15;
-}
-*/
-
-/* CATÁLOGO */
-
-.catalog {
-  padding: 45px 5%;
-}
-
-.products {
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.product {
-  min-width: 0;
-  border-radius: 10px;
-}
-
-.product img {
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-.product h3 {
-  font-size: 16px;
-  line-height: 1.3;
-}
-
-.product p {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.product-measures {
-  font-size: 12px;
-}
-
-.product strong {
-  font-size: 17px;
-}
-
-
-
-/* FILTROS */
-
-.catalog-heading {
-  gap: 10px;
-}
-
-.filter-button {
-  flex-shrink: 0;
-  min-height: 44px;
-}
-
-.filter-panel {
-  width: min(380px, 92%);
-  padding: 22px;
-}
-
-.filter-content select {
-  min-height: 48px;
-  font-size: 16px;
-}
-
-.filter-actions button {
-  min-height: 48px;
-}
-
-
-
-/* GALERÍA */
-
-.modal {
-  padding: 12px;
-  gap: 8px;
-}
-
-.modal img {
-  max-width: calc(100% - 80px);
-  max-height: 75vh;
-  object-fit: contain;
-}
-
-.modal button {
-  flex-shrink: 0;
-  min-width: 40px;
-  min-height: 40px;
-}
-
-
-
-/* REDES SOCIALES */
-
-.social-links {
-  gap: 10px;
-}
-
-.social {
-  justify-content: center;
-  padding: 12px 16px;
-  font-size: 14px;
-}
-
-
-
-/* TABLETS */
-/*
-@media (min-width: 601px) and (max-width: 900px) {
-  .products {
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
-  }
+@media screen and (min-width: 601px) and (max-width: 767px) {
 
   .catalog {
-    padding: 50px 5%;
+    padding: 40px 4%;
   }
+
+  #productList.products {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  #productList .product img {
+    height: 135px !important;
+    max-height: 135px !important;
+  }
+
 }
-*/
 
 
-/* CELULARES PEQUEÑOS */
-/*
-@media (max-width: 480px) {
+/* =========================================
+   CELULARES
+========================================= */
+
+@media screen and (max-width: 600px) {
+
   .header {
-    justify-content: center;
+    padding: 15px;
     flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 21px;
   }
 
   nav {
-    width: 100%;
-    justify-content: center;
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 14px;
   }
 
   .hero {
-    height: 360px;
+    height: 380px;
+  }
+
+  .hero-text {
+    left: 6%;
+    right: 6%;
+  }
+
+  .hero-text h1 {
+    line-height: 1.15;
+    font-size: 36px;
+  }
+
+  .catalog {
+    padding: 40px 5%;
   }
 
   .catalog-heading {
-    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
   }
 
   .catalog-heading h2 {
     font-size: 23px;
   }
 
-  .products {
+  .catalog-heading p {
+    font-size: 12px;
+  }
+
+  .filter-button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  #productList.products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  #productList .product {
+    border-radius: 9px;
+    padding-bottom: 10px;
+  }
+
+  #productList .product img {
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1;
+    object-fit: contain !important;
+    padding: 5px;
+  }
+
+  .product h3 {
+    font-size: 14px;
+    margin: 8px 9px;
+  }
+
+  .product p {
+    font-size: 11px;
+    margin: 6px 9px;
+  }
+
+  .product strong {
+    font-size: 15px;
+    margin: 8px 9px;
+  }
+
+  .product-status {
+    font-size: 10px;
+    margin: 4px 9px;
+  }
+
+  .product-measures {
+    font-size: 10px !important;
+  }
+
+  .filter-panel {
+    width: 90%;
+    padding: 22px;
+  }
+
+  .modal {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .modal img {
+    max-width: calc(100% - 80px);
+    max-height: 70vh;
+  }
+
+  #galleryVideo {
+    max-width: 90%;
+    max-height: 65vh;
+    width: 90%;
+  }
+
+  .modal button {
+    min-width: 35px;
+    min-height: 35px;
+    padding: 8px;
+    font-size: 15px;
+  }
+
+  .social-links {
     gap: 10px;
   }
 
-  .product {
-    padding-bottom: 12px;
-  }
-
-  .product h3,
-  .product p,
-  .product strong {
-    margin-left: 10px;
-    margin-right: 10px;
+  .social {
+    padding: 11px 13px;
+    font-size: 12px;
   }
 
   .footer {
     padding: 35px 15px;
   }
 
-  .social {
-    flex: 1 1 130px;
-  }
-}
-*/
-
-
-/* PANTALLAS MUY ESTRECHAS */
-/*
-@media (max-width: 340px) {
-  .products {
-    grid-template-columns: 1fr;
-  }
-}
-*/
-
-
-/* Mostrar las fotografías completas de los alebrijes 
-.product img {
-  width: 100%;
-  height: 260px;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  object-position: center;
-  background: #fffdf9;
-  padding: 10px;
-}
-
-@media (max-width: 600px) {
-  .product img {
-    height: 210px;
-    object-fit: contain;
-  }
-}
-*/
-
-/* Fotografías de los alebrijes cortada*/
-
-/*
-.product img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-@media (max-width: 600px) {
-  .product img {
-    height: 210px;
-  }
-}
-*/
-
-
-
-
-
-
-.product-status {
-  display: inline-block;
-  padding: 6px 12px;
-  margin: 8px 0;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.product-status.available {
-  background: #e5f3e8;
-  color: #27643a;
-}
-
-.product-status.unavailable {
-  background: #f5e8e5;
-  color: #9b4032;
 }
 
 
-.product-status {
-  display: inline-block;
-  padding: 4px 10px;
-  margin: 5px 0 8px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-}
+/* =========================================
+   CELULARES MUY PEQUEÑOS
+========================================= */
 
-.product-status.available {
-  background: #e5f3e8;
-  color: #27643a;
-}
+@media screen and (max-width: 360px) {
 
-.product-status.unavailable {
-  background: #f5e8e5;
-  color: #b83225;
-}
-
-
-
-
-/* Botón para agregar al carrito */
-.add-cart-button {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  background: #315b3a;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.add-cart-button:hover {
-  background: #24452c;
-}
-
-/* Mensaje de producto agotado */
-.sold-out-message {
-  color: #b83225;
-  font-size: 13px;
-  font-weight: 600;
-  margin-top: 12px;
-}
-
-
-/* Filtros compactos en computadora */
-@media (min-width: 768px) {
-  .filter-panel {
-    padding: 18px;
+  .catalog-heading h2 {
+    font-size: 20px;
   }
 
-  .filter-heading {
-    margin-bottom: 12px;
-  }
-
-  .filter-content {
-    gap: 10px;
-  }
-
-  .filter-content label {
-    margin-bottom: 4px;
-    font-size: 14px;
-  }
-
-  .filter-content select {
+  .filter-button {
     padding: 9px;
-    font-size: 14px;
   }
 
-  .filter-actions {
-    margin-top: 15px;
-    gap: 8px;
-  }
-
-  .filter-actions button {
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-}
-
-
-
-
-
-/* Ocultar temporalmente el carrito */
-#cartButton,
-#cartPanel,
-.add-cart-button {
-  display: none !important;
-}
-
-
-
-
-
-/* ==========================================
-   VIDEOS EN LA GALERÍA
-========================================== */
-
-#galleryVideo {
-  max-width: 75%;
-  max-height: 80vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 8px;
-  background: #000;
-}
-
-@media (max-width: 600px) {
-  #galleryVideo {
-    max-width: 90%;
-    max-height: 65vh;
-    width: 90%;
-  }
-}
-
-
-
-
-/* =====================================
-   ANCESTRALES - CATÁLOGO MÁS COMPACTO
-   EN COMPUTADORAS Y LAPTOPS
-===================================== */
-
-@media (min-width: 901px) {
-
-  .catalog {
-    padding: 40px 6%;
-    max-width: 1500px;
-    margin: 0 auto;
-  }
-
-  .catalog h2 {
-    font-size: 28px;
-  }
-
-  .catalog > p {
-    font-size: 14px;
-    margin-bottom: 25px;
-  }
-
-  .products {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .product {
-    border-radius: 9px;
-    padding-bottom: 12px;
-  }
-
-  .product img {
-    height: 190px;
-    aspect-ratio: auto;
-    object-fit: contain;
-    background: #fffdf9;
-    padding: 8px;
+  #productList.products {
+    gap: 9px;
   }
 
   .product h3 {
-    font-size: 15px;
-    margin: 10px 12px;
+    font-size: 12px;
   }
 
   .product p {
-    font-size: 12px;
-    margin: 8px 12px;
+    font-size: 10px;
   }
 
-  .product strong {
-    font-size: 16px;
-    margin: 8px 12px;
-  }
-
-  .product-measures {
-    font-size: 12px;
-  }
-
-}
-
-
-/* ==========================================
-   ANCESTRALES - DISEÑO COMPACTO PARA LAPTOP
-========================================== */
-
-@media screen and (min-width: 901px) {
-
-  /* Reducir ancho general del catálogo */
-  #catalogo.catalog {
-    max-width: 1250px !important;
-    width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding: 35px 30px !important;
-  }
-
-  /* Distribución de productos */
-  #productList.products {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-    align-items: start !important;
-  }
-
-  /* Tarjetas */
-  #productList .product {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    border-radius: 9px !important;
-    padding-bottom: 12px !important;
-  }
-
-  /* Fotografías */
-  #productList .product img {
-    display: block !important;
-    width: 100% !important;
-    height: 165px !important;
-    max-height: 165px !important;
-    aspect-ratio: auto !important;
-    object-fit: contain !important;
-    object-position: center !important;
-    padding: 7px !important;
-    background: #fffdf9 !important;
-  }
-
-  /* Nombre */
-  #productList .product h3 {
-    font-size: 14px !important;
-    line-height: 1.3 !important;
-    margin: 9px 10px !important;
-  }
-
-  /* Descripciones */
-  #productList .product p {
-    font-size: 11px !important;
-    line-height: 1.4 !important;
-    margin: 7px 10px !important;
-  }
-
-  /* Disponibilidad */
-  #productList .product-status {
-    font-size: 10px !important;
-    padding: 4px 8px !important;
-    margin-left: 10px !important;
-  }
-
-  /* Medidas */
-  #productList .product-measures {
-    font-size: 10px !important;
-  }
-
-  /* Precio */
-  #productList .product strong {
-    font-size: 15px !important;
-    margin: 8px 10px !important;
-  }
-
-  /* Encabezado */
-  .catalog-heading h2 {
-    font-size: 27px !important;
-  }
-
-  .catalog-heading p {
-    font-size: 13px !important;
-  }
-
-}
-
-/* ==========================================
-   TABLETS Y CELULARES
-   CONSERVAR DISEÑO DE DOS COLUMNAS
-========================================== */
-
-@media screen and (max-width: 900px) {
-
-  #catalogo.catalog {
-    padding: 45px 5% !important;
-  }
-
-  #productList.products {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-  }
-
-}
-
-
-
-
-
-
-/* ==========================================
-   ANCESTRALES - DISTRIBUCIÓN DEFINITIVA
-========================================== */
-
-/* LAPTOPS Y COMPUTADORAS */
-@media screen and (min-width: 901px) {
-
-  #catalogo.catalog {
-    width: 100% !important;
-    max-width: 1450px !important;
-    margin: 0 auto !important;
-    padding: 35px 25px !important;
-  }
-
-  #productList.products {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    justify-content: center !important;
-    gap: 18px !important;
-  }
-
-  #productList .product {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    padding-bottom: 10px !important;
-  }
-
-  #productList .product img {
-    width: 100% !important;
-    height: 150px !important;
-    max-height: 150px !important;
-    object-fit: contain !important;
-    padding: 5px !important;
-    background: #fffdf9 !important;
-  }
-
-  #productList .product h3 {
-    font-size: 14px !important;
-    margin: 8px 10px !important;
-  }
-
-  #productList .product p {
-    font-size: 11px !important;
-    margin: 6px 10px !important;
-  }
-
-  #productList .product strong {
-    font-size: 15px !important;
-    margin: 8px 10px !important;
-  }
-}
-
-/* TABLETS Y CELULARES */
-@media screen and (max-width: 900px) {
-
-  #productList.products {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-  }
-
-  #productList .product img {
-    width: 100% !important;
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    object-fit: contain !important;
-  }
 }
