@@ -122,13 +122,13 @@ String(value || "")
 .trim();
 
 const escapeHTML = value =>
-String(value ?? "").replace(/[&<>"']/g, character => ({
-"&": "&",
-"<": "<",
-">": ">",
-'"': """,
-"'": "'"
-})[character]);
+  String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 
 const formatPrice = value =>
 Number(value || 0).toLocaleString("es-MX", {
@@ -200,37 +200,41 @@ console.log("Productos cargados:", products.length);
 
 function renderFilterOptions() {
 
-const categoryFilter = $("categoryFilter");
-const materialFilter = $("materialFilter");
+  const categoryFilter = $("categoryFilter");
+  const materialFilter = $("materialFilter");
 
-if (!categoryFilter || !materialFilter) return;
+  if (!categoryFilter || !materialFilter) return;
 
-const selectedCategory = categoryFilter.value;
-const selectedMaterial = materialFilter.value;
+  const selectedCategory = categoryFilter.value;
+  const selectedMaterial = materialFilter.value;
 
-const categories = [
-...new Set(products.map(product => product.category).filter(Boolean))
-];
+  const categories = [
+    ...new Set(products.map(product => product.category).filter(Boolean))
+  ];
 
-const materials = [
-...new Set(products.map(product => product.material).filter(Boolean))
-];
+  const materials = [
+    ...new Set(products.map(product => product.material).filter(Boolean))
+  ];
 
-categoryFilter.innerHTML =
-'<option value="">Todas las categorías</option>' +
-categories.map(category =>   <option value="${escapeHTML(category)}">   ${escapeHTML(category)}   </option>  ).join("");
+  categoryFilter.innerHTML =
+    '<option value="">Todas las categorías</option>' +
+    categories.map(category =>
+      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+    ).join("");
 
-materialFilter.innerHTML =
-'<option value="">Todos los materiales</option>' +
-materials.map(material =>   <option value="${escapeHTML(material)}">   ${escapeHTML(material)}   </option>  ).join("");
+  materialFilter.innerHTML =
+    '<option value="">Todos los materiales</option>' +
+    materials.map(material =>
+      `<option value="${escapeHTML(material)}">${escapeHTML(material)}</option>`
+    ).join("");
 
-categoryFilter.value = categories.includes(selectedCategory)
-? selectedCategory
-: "";
+  categoryFilter.value = categories.includes(selectedCategory)
+    ? selectedCategory
+    : "";
 
-materialFilter.value = materials.includes(selectedMaterial)
-? selectedMaterial
-: "";
+  materialFilter.value = materials.includes(selectedMaterial)
+    ? selectedMaterial
+    : "";
 }
 
 // ==========================================
