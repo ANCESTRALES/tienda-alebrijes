@@ -1091,3 +1091,91 @@ nav a {
 
 
 
+
+/* =====================================
+   ANCESTRALES - CATÁLOGO MÁS COMPACTO
+   EN COMPUTADORAS Y LAPTOPS
+===================================== */
+
+@media (min-width: 901px) {
+
+  .catalog {
+    padding: 40px 6%;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  .catalog h2 {
+    font-size: 28px;
+  }
+
+  .catalog > p {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .product {
+    border-radius: 9px;
+    padding-bottom: 12px;
+  }
+
+  .product img {
+    height: 190px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #fffdf9;
+    padding: 8px;
+  }
+
+  .product h3 {
+    font-size: 15px;
+    margin: 10px 12px;
+  }
+
+  .product p {
+    font-size: 12px;
+    margin: 8px 12px;
+  }
+
+  .product strong {
+    font-size: 16px;
+    margin: 8px 12px;
+  }
+
+  .product-measures {
+    font-size: 12px;
+  }
+
+}
+
+/* LAPTOPS Y MONITORES GRANDES */
+
+@media (min-width: 1200px) {
+
+  .products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .product img {
+    height: 180px;
+  }
+
+}
+
+/* CELULARES: CONSERVAR DISEÑO ACTUAL */
+
+@media (max-width: 900px) {
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
