@@ -795,6 +795,100 @@ alert(
 
 });
 
+
+/* ===================================
+   CURSOR ARTESANAL ANCESTRALES
+=================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const pincel = document.getElementById("cursorPincel");
+
+  if (!pincel || window.matchMedia("(pointer: coarse)").matches) {
+    return;
+  }
+
+  const coloresArtesanales = [
+    "#C85A32",
+    "#2B5B84",
+    "#D99B26",
+    "#3E7B67"
+  ];
+
+  let mouseX = -100;
+  let mouseY = -100;
+
+  let currentX = -100;
+  let currentY = -100;
+
+  let animacionActiva = true;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  window.addEventListener("mousedown", (e) => {
+
+    pincel.classList.add("presionado");
+
+    crearMancha(e.clientX, e.clientY);
+
+  });
+
+  window.addEventListener("mouseup", () => {
+    pincel.classList.remove("presionado");
+  });
+
+  window.addEventListener("blur", () => {
+    pincel.classList.remove("presionado");
+  });
+
+  function crearMancha(x, y) {
+
+    const mancha = document.createElement("div");
+
+    mancha.classList.add("gota-pintura");
+
+    const colorRandom =
+      coloresArtesanales[
+        Math.floor(Math.random() * coloresArtesanales.length)
+      ];
+
+    mancha.style.backgroundColor = colorRandom;
+    mancha.style.left = `${x}px`;
+    mancha.style.top = `${y}px`;
+
+    document.body.appendChild(mancha);
+
+    setTimeout(() => {
+      mancha.remove();
+    }, 600);
+
+  }
+
+  function animarCursor() {
+
+    if (!animacionActiva) return;
+
+    currentX += (mouseX - currentX) * 0.45;
+    currentY += (mouseY - currentY) * 0.45;
+
+    pincel.style.transform =
+      `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+    requestAnimationFrame(animarCursor);
+
+  }
+
+  animarCursor();
+
+});
+
+
+
+
+
 // ==========================================
 // INICIAR TIENDA
 // ==========================================
