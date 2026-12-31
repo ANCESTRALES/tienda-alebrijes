@@ -547,7 +547,7 @@ nav a:hover {
   }
 
   #productList.products {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 20px;
   }
 
