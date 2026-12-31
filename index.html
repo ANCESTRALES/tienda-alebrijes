@@ -1,209 +1,272 @@
-<!DOCTYPE html>  <html lang="es">  
-<head>  
-  <meta charset="UTF-8">  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-  <!-- ICONO DE LA MARCA -->    
-  <link rel="icon" type="image/jpeg" href="imagenes/LOGO.jpeg">  
-  <!-- TÍTULO Y SEO --> 
-  <title>Ancestrales | Alebrijes y Artesanías de Oaxaca</title>    <meta name="description" content="Ancestrales: descubre alebrijes y artesanías de Oaxaca, México. Piezas únicas de arte popular mexicano llenas de color y tradición.">    <meta name="author" content="Ancestrales Alebrijes">  
-  <meta name="robots" content="index, follow">    <link rel="canonical" href="https://ancestrales.github.io/tienda-alebrijes/">    <!-- REDES SOCIALES -->    <meta property="og:type" content="website">  
-  <meta property="og:title" content="Ancestrales | Alebrijes y Artesanías de Oaxaca">  
-  <meta property="og:description" content="">  
-  <meta property="og:image" content="https://ancestrales.github.io/tienda-alebrijes/imagenes/LOGO.jpeg">  
-  <meta property="og:url" content="https://ancestrales.github.io/tienda-alebrijes/">  
-  <meta property="og:locale" content="es_MX">    <link rel="stylesheet" href="styles.css">  
-</head>  <body>    <!-- ENCABEZADO -->    <header class="header">  
-    <a href="#inicio" class="logo">ANCESTRALES</a>  <nav>  
-  <a href="#inicio">Inicio</a>  
-  <a href="#catalogo">Catálogo</a>  
-</nav>  
+<!DOCTYPE html>
+<html lang="es">
 
-<button id="cartButton" class="cart-button">  
-  🛒 Carrito (<span id="cartCount">0</span>)  
-</button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  </header>    <main>  <!-- PORTADA -->  
-<section id="inicio" class="hero">  
+  <!-- ICONO DE LA MARCA -->
+  <link rel="icon" type="image/jpeg" href="imagenes/LOGO.jpeg">
 
-  <img id="heroImage"  
-       src="imagenes/LOGO.jpeg"  
-       alt="Ancestrales Alebrijes, artesanías y alebrijes de Oaxaca, México">  
+  <!-- TÍTULO Y SEO -->
+  <title>Ancestrales | Alebrijes y Artesanías de Oaxaca</title>
 
-  <div class="hero-text">  
-    <p>ARTE · CULTURA · TRADICIÓN</p>  
+  <meta name="description" content="Ancestrales: descubre alebrijes y artesanías de Oaxaca, México. Piezas únicas de arte popular mexicano llenas de color y tradición.">
 
-    <h1>Descubre piezas únicas</h1>  
+  <meta name="author" content="Ancestrales Alebrijes">
+  <meta name="robots" content="index, follow">
 
-    <p>  
+  <link rel="canonical" href="https://ancestrales.github.io/tienda-alebrijes/">
 
-    </p>  
+  <!-- REDES SOCIALES -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ancestrales | Alebrijes y Artesanías de Oaxaca">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="https://ancestrales.github.io/tienda-alebrijes/imagenes/LOGO.jpeg">
+  <meta property="og:url" content="https://ancestrales.github.io/tienda-alebrijes/">
+  <meta property="og:locale" content="es_MX">
 
-    <a href="#catalogo" class="main-button">  
-      Explorar catálogo  
-    </a>  
-  </div>  
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-</section>  
+<body>
 
-<!-- CATÁLOGO -->  
-<section id="catalogo" class="catalog">  
+  <!-- ENCABEZADO -->
+  <header class="header">
 
-  <div class="catalog-heading">  
-    <div>  
-      <h2>Nuestros productos</h2>  
-      <p>Descubre nuestra colección especial.</p>  
-    </div>  
+    <a href="#inicio" class="logo">ANCESTRALES</a>
 
-    <button id="openFilters"  
-            class="filter-button"  
-            aria-label="Abrir filtros">  
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+    </nav>
 
-      <svg width="23" height="23"  
-           viewBox="0 0 24 24"  
-           fill="none"  
-           stroke="currentColor"  
-           stroke-width="2"  
-           stroke-linecap="round">  
+    <button id="cartButton" class="cart-button">
+      🛒 Carrito (<span id="cartCount">0</span>)
+    </button>
 
-        <line x1="4" y1="7" x2="20" y2="7"/>  
-        <line x1="4" y1="17" x2="20" y2="17"/>  
-        <circle cx="9" cy="7" r="2"/>  
-        <circle cx="15" cy="17" r="2"/>  
+  </header>
 
-      </svg>  
+  <main>
 
-      <span>Filtros</span>  
-    </button>  
-  </div>  
+    <!-- PORTADA -->
+    <section id="inicio" class="hero">
 
-  <div id="productList" class="products"></div>  
+      <img id="heroImage"
+           src="imagenes/LOGO.jpeg"
+           alt="Ancestrales Alebrijes, artesanías y alebrijes de Oaxaca, México">
 
-</section>
+      <div class="hero-text">
 
-  </main>    <!-- FONDO DEL PANEL DE FILTROS -->    <div id="filterOverlay" class="filter-overlay"></div>    <!-- PANEL LATERAL DE FILTROS -->    <aside id="filterPanel" class="filter-panel">  <div class="filter-heading">  
-  <h2>Filtrar productos</h2>  
-  <button id="closeFilters" aria-label="Cerrar filtros">✕</button>  
-</div>  
+        <p>ARTE · CULTURA · TRADICIÓN</p>
 
-<div class="filter-content">  
+        <h1>Descubre piezas únicas</h1>
 
-  <label for="categoryFilter">Categoría</label>  
+        <p></p>
 
-  <select id="categoryFilter">
+        <a href="#catalogo" class="main-button">
+          Explorar catálogo
+        </a>
 
-  <option value="">Todas las categorías</option>  
-</select>  <label for="materialFilter">Material</label>
+      </div>
 
-<select id="materialFilter">  
-  <option value="">Todos los materiales</option>  
-</select>  </div>  
+    </section>
 
-<div class="filter-actions">  
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="catalog">
 
-  <button id="clearFilters" class="clear-filters">  
-    Limpiar filtros  
-  </button>  
+      <div class="catalog-heading">
 
-  <button id="applyFilters" class="main-button">  
-    Ver resultados  
-  </button>  
+        <div>
+          <h2>Nuestros productos</h2>
+          <p>Descubre nuestra colección especial.</p>
+        </div>
 
-</div>
+        <button id="openFilters"
+                class="filter-button"
+                aria-label="Abrir filtros">
 
-  </aside>    <!-- CARRITO -->    <aside id="cartPanel" class="cart-panel">  <div class="cart-heading">  
-  <h2>Mi carrito</h2>  
-  <button id="closeCart">✕</button>  
-</div>  
+          <svg width="23" height="23"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round">
 
-<div id="cartItems"></div>  
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+            <circle cx="9" cy="7" r="2"/>
+            <circle cx="15" cy="17" r="2"/>
 
-<div class="shipping">  
+          </svg>
 
-  <label for="destination">Código postal de entrega</label>  
+          <span>Filtros</span>
 
-  <input id="destination"  
-         type="text"  
-         maxlength="5"  
-         placeholder="Ej. 68000">  
+        </button>
 
-  <p id="shippingMessage">  
-    Envío de demostración: $150 MXN  
-  </p>  
+      </div>
 
-</div>  
+      <div id="productList" class="products"></div>
 
-<div class="cart-total">  
+    </section>
 
-  <p>Subtotal: <span id="subtotal">$0.00</span></p>  
+  </main>
 
-  <p>Envío: <span id="shippingCost">$150.00</span></p>  
+  <!-- FONDO DEL PANEL DE FILTROS -->
+  <div id="filterOverlay" class="filter-overlay"></div>
 
-  <h3>Total: <span id="total">$150.00</span></h3>  
+  <!-- PANEL LATERAL DE FILTROS -->
+  <aside id="filterPanel" class="filter-panel">
 
-  <button id="checkoutButton" class="main-button">  
-    Continuar compra  
-  </button>  
+    <div class="filter-heading">
 
-</div>
+      <h2>Filtrar productos</h2>
 
-  </aside>    <!-- GALERÍA -->    <div id="galleryModal" class="modal">  <button id="closeGallery" class="modal-close">✕</button>  
+      <button id="closeFilters" aria-label="Cerrar filtros">
+        ✕
+      </button>
 
-<button id="previousImage">❮</button>  
+    </div>
 
-<img id="galleryImage"  
-     src=""  
-     alt="Fotografía de alebrije artesanal de Ancestrales">  
+    <div class="filter-content">
 
-<button id="nextImage">❯</button>
+      <label for="categoryFilter">Categoría</label>
 
-  </div>    <!-- PIE DE PÁGINA -->    <footer class="footer">  <h2>Ancestrales Alebrijes</h2>  
+      <select id="categoryFilter">
+        <option value="">Todas las categorías</option>
+      </select>
 
-<p>Arte, cultura y tradición de Oaxaca.</p>  
+      <label for="materialFilter">Material</label>
 
-<p>¡Conecta con nosotros!</p>  
+      <select id="materialFilter">
+        <option value="">Todos los materiales</option>
+      </select>
 
-<div class="social-links">  
+    </div>
 
-  <a href="https://wa.me/9514002767"  
-     target="_blank"  
-     rel="noopener noreferrer"  
-     class="social whatsapp">  
-    <span>💬</span> WhatsApp  
-  </a>  
+    <div class="filter-actions">
 
-  <a href="https://www.instagram.com/isonalebrijes?fqnt=MTFtZ2Rkb2dqaXlsdA=="  
-     target="_blank"  
-     rel="noopener noreferrer"  
-     class="social instagram">  
-    <span>📸</span> Instagram  
-  </a>  
+      <button id="clearFilters" class="clear-filters">
+        Limpiar filtros
+      </button>
 
-  <a href="https://www.facebook.com/share/1CmfdqJDRj/"  
-     target="_blank"  
-     rel="noopener noreferrer"  
-     class="social facebook">  
-    <span>🤗</span> Facebook  
-  </a>  
+      <button id="applyFilters" class="main-button">
+        Ver resultados
+      </button>
 
-  <a href="https://www.tiktok.com/@ancestrales.alebrijes?_r=1&_t=ZS-9BeDVd9vvXB"  
-     target="_blank"  
-     rel="noopener noreferrer"  
-     class="social tiktok">  
-    <span>【ᕷ】</span> TikTok  
-  </a>  
+    </div>
 
-  <a href="mailto:ancestrales863@gmail.com"  
-     class="social email">  
-    <span>✉</span> Correo electrónico  
-  </a>  
+  </aside>
 
-</div>  
+  <!-- CARRITO -->
+  <aside id="cartPanel" class="cart-panel">
 
-<p class="copyright">  
-  © 2026 Ancestrales Alebrijes. Todos los derechos reservados.  
-</p>
+    <div class="cart-heading">
 
-  
+      <h2>Mi carrito</h2>
+
+      <button id="closeCart">✕</button>
+
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="shipping">
+
+      <label for="destination">Código postal de entrega</label>
+
+      <input id="destination"
+             type="text"
+             maxlength="5"
+             placeholder="Ej. 68000">
+
+      <p id="shippingMessage">
+        Envío de demostración: $150 MXN
+      </p>
+
+    </div>
+
+    <div class="cart-total">
+
+      <p>Subtotal: <span id="subtotal">$0.00</span></p>
+
+      <p>Envío: <span id="shippingCost">$150.00</span></p>
+
+      <h3>Total: <span id="total">$150.00</span></h3>
+
+      <button id="checkoutButton" class="main-button">
+        Continuar compra
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- GALERÍA -->
+  <div id="galleryModal" class="modal">
+
+    <button id="closeGallery" class="modal-close">✕</button>
+
+    <button id="previousImage">❮</button>
+
+    <img id="galleryImage"
+         src=""
+         alt="Fotografía de alebrije artesanal de Ancestrales">
+
+    <button id="nextImage">❯</button>
+
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+
+    <h2>Ancestrales Alebrijes</h2>
+
+    <p>Arte, cultura y tradición de Oaxaca.</p>
+
+    <p>¡Conecta con nosotros!</p>
+
+    <div class="social-links">
+
+      <a href="https://wa.me/9514002767"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="social whatsapp">
+        <span>💬</span> WhatsApp
+      </a>
+
+      <a href="https://www.instagram.com/isonalebrijes?fqnt=MTFtZ2Rkb2dqaXlsdA=="
+         target="_blank"
+         rel="noopener noreferrer"
+         class="social instagram">
+        <span>📸</span> Instagram
+      </a>
+
+      <a href="https://www.facebook.com/share/1CmfdqJDRj/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="social facebook">
+        <span>🤗</span> Facebook
+      </a>
+
+      <a href="https://www.tiktok.com/@ancestrales.alebrijes?_r=1&_t=ZS-9BeDVd9vvXB"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="social tiktok">
+        <span>【ᕷ】</span> TikTok
+      </a>
+
+      <a href="mailto:ancestrales863@gmail.com"
+         class="social email">
+        <span>✉</span> Correo electrónico
+      </a>
+
+    </div>
+
+    <p class="copyright">
+      © 2026 Ancestrales Alebrijes. Todos los derechos reservados.
+    </p>
+
   </footer>
 
   <!-- CURSOR ARTESANAL ANCESTRALES -->
@@ -215,122 +278,60 @@
          fill="none"
          xmlns="http://www.w3.org/2000/svg">
 
-      
-
-
-
-
-<!-- Mango delgado arriba y grueso junto a la virola
-
-
-<path
-  d="
-    M26 3.5
-    C26.5 4 26.5 4.8 26 5.4
-    L13.5 20.5
-    L10.5 17.5
-    L24.8 4.2
-    C25.2 3.8 25.6 3.5 26 3.5
-    Z
-  "
-  fill="#8B5A2B"
-  stroke="#5C3A21"
-  stroke-width="1.2"
-/>
-
-
-
-
-
-
-
-
-
-
-      <!-- Virola metálica 
+      <!-- MANGO LARGO: DELGADO ARRIBA Y GRUESO JUNTO A LA VIROLA -->
       <path
-        d="M13.5 20.5L10.5 17.5L8.2 19.8L11.2 22.8L13.5 20.5Z"
+        d="
+          M26 3.5
+          C26.5 3.8 26.5 4.5 26 5
+          L12.8 21.5
+          Q12.2 22.2 11.5 21.5
+          L9.8 19.8
+          L24.8 4.2
+          Q25.4 3.5 26 3.5
+          Z
+        "
+        fill="#C99A45"
+        stroke="#5C3A21"
+        stroke-width="0.7"
+      />
+
+      <!-- VIROLA METÁLICA DORADA -->
+      <path
+        d="
+          M12.8 21.5
+          L11.5 21.5
+          L8.5 19
+          L9.8 19.8
+          Z
+        "
         fill="#D4AF37"
         stroke="#5C3A21"
-        stroke-width="1.2"/>
+        stroke-width="0.7"
+      />
 
-     
+      <!-- CERDAS GRUESAS CON PUNTA EXTREMADAMENTE FINA -->
+      <path
+        d="
+          M8.5 19
+          C6.5 21 3.8 25 1 29
+          C4.5 27.5 8.5 24 10.8 21.5
+          Z
+        "
+        fill="#C85A32"
+        stroke="#5C3A21"
+        stroke-width="0.7"
+        stroke-linejoin="round"
+      />
 
+    </svg>
 
-<!-- Cerdas gruesas que terminan en punta fina
-<path
-  d="
-    M8.2 19.8
-    C5.8 21.5 3.5 24.5 2 29
-    C6 28 9.5 25.5 11.2 22.8
-    Z
-  "
-  fill="#C85A32"
-  stroke="#5C3A21"
-  stroke-width="1.2"
-  stroke-linejoin="round"
-/>
--->
+  </div>
 
- 
+  <!-- CONEXIÓN SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- SCRIPTS DE LA TIENDA -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 
-
-<!-- Mango largo, delgado arriba y grueso junto a la virola -->
-<path
-  d="
-    M26 3.5
-    C26.5 3.8 26.5 4.5 26 5
-    L12.8 21.5
-    Q12.2 22.2 11.5 21.5
-    L9.8 19.8
-    L24.8 4.2
-    Q25.4 3.5 26 3.5
-    Z
-  "
-  fill="#C99A45"
-  stroke="#5C3A21"
-  stroke-width="0.7"
-/>
-
-<!-- Virola metálica dorada -->
-<path
-  d="
-    M12.8 21.5
-    L11.5 21.5
-    L8.5 19
-    L9.8 19.8
-    Z
-  "
-  fill="#D4AF37"
-  stroke="#5C3A21"
-  stroke-width="0.7"
-/>
-
-<!-- Cerdas con base gruesa y punta extremadamente fina -->
-<path
-  d="
-    M8.5 19
-    C6.5 21 3.8 25 1 29
-    C4.5 27.5 8.5 24 10.8 21.5
-    Z
-  "
-  fill="#C85A32"
-  stroke="#5C3A21"
-  stroke-width="0.7"
-  stroke-linejoin="round"
-/>
-
-
-</svg>
-
-</div>
-
-
-
 </body>
-
 </html>
