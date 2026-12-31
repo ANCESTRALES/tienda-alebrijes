@@ -203,157 +203,47 @@
   © 2026 Ancestrales Alebrijes. Todos los derechos reservados.  
 </p>
 
-  </footer>    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script src="app.js"></script>  </body>  
+  
+  </footer>
 
+  <!-- CURSOR ARTESANAL ANCESTRALES -->
+  <div class="cursor-artesanal"
+       id="cursorPincel"
+       aria-hidden="true">
 
+    <svg viewBox="0 0 32 32"
+         fill="none"
+         xmlns="http://www.w3.org/2000/svg">
 
-<title>Cursor Artesanal</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      cursor: none !important; /* Oculta el cursor del sistema en toda la web */
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: #faf6f0; /* Fondo tono papel/manta cruda */
-      font-family: system-ui, sans-serif;
-    }
-
-    /* Contenedor del pincel */
-    .cursor-artesanal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 42px;
-      height: 42px;
-      pointer-events: none;
-      z-index: 99999;
-      transform: translate3d(-100px, -100px, 0);
-      will-change: transform;
-    }
-
-    /* Ajuste para que la punta del pincel sea el punto exacto del clic */
-    .cursor-artesanal svg {
-      width: 100%;
-      height: 100%;
-      transform: translate(-3px, -36px);
-      transition: transform 0.15s ease;
-    }
-
-    /* Efecto al hacer clic (como presionando el pincel) */
-    .cursor-artesanal.presionado svg {
-      transform: translate(-3px, -33px) scale(0.92) rotate(-6deg);
-    }
-
-    /* Pequeñas manchas de pintura al hacer clic */
-    .gota-pintura {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 50% 40% 60% 45%;
-      pointer-events: none;
-      z-index: 99998;
-      transform: translate(-50%, -50%) scale(0);
-      animation: expandirMancha 0.6s ease-out forwards;
-    }
-
-    @keyframes expandirMancha {
-      0% {
-        transform: translate(-50%, -50%) scale(0.3);
-        opacity: 0.85;
-      }
-      100% {
-        transform: translate(-50%, -50%) scale(2.2);
-        opacity: 0;
-      }
-    }
-
-    /* En celulares o tablets se desactiva para no estorbar */
-    @media (pointer: coarse) {
-      * {
-        cursor: auto !important;
-      }
-      .cursor-artesanal {
-        display: none;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Ejemplo de contenido de tu tienda -->
-  <div style="padding: 40px;">
-    <h1>Taller de Artesanías</h1>
-    <button style="padding: 12px 20px; background: #b85d3b; color: white; border: none; border-radius: 6px;">
-      Ver catálogo
-    </button>
-  </div>
-
-  <!-- SVG del pincel de madera -->
-  <div class="cursor-artesanal" id="cursorPincel" aria-hidden="true">
-    <svg viewBox="0 0 32 32" fill="none" xmlns="http://w3.org">
       <!-- Mango de madera -->
-      <path d="M26.5 3.5C27.6 4.6 27.6 6.4 26.5 7.5L13.5 20.5L10.5 17.5L23.5 4.5C24.6 3.4 26.4 3.4 26.5 3.5Z" fill="#8B5A2B" stroke="#5C3A21" stroke-width="1.2"/>
-      <!-- Virola metálica (latón/cobre) -->
-      <path d="M13.5 20.5L10.5 17.5L8.2 19.8L11.2 22.8L13.5 20.5Z" fill="#D4AF37" stroke="#5C3A21" stroke-width="1.2"/>
-      <!-- Cerdas del pincel con pigmento terracota -->
-      <path d="M8.2 19.8C6.5 21.5 4.2 23.5 3 28C7.5 26.8 9.5 24.5 11.2 22.8L8.2 19.8Z" fill="#C85A32" stroke="#5C3A21" stroke-width="1.2" stroke-linejoin="round"/>
+      <path
+        d="M26.5 3.5C27.6 4.6 27.6 6.4 26.5 7.5L13.5 20.5L10.5 17.5L23.5 4.5C24.6 3.4 26.4 3.4 26.5 3.5Z"
+        fill="#8B5A2B"
+        stroke="#5C3A21"
+        stroke-width="1.2"/>
+
+      <!-- Virola metálica -->
+      <path
+        d="M13.5 20.5L10.5 17.5L8.2 19.8L11.2 22.8L13.5 20.5Z"
+        fill="#D4AF37"
+        stroke="#5C3A21"
+        stroke-width="1.2"/>
+
+      <!-- Cerdas del pincel -->
+      <path
+        d="M8.2 19.8C6.5 21.5 4.2 23.5 3 28C7.5 26.8 9.5 24.5 11.2 22.8L8.2 19.8Z"
+        fill="#C85A32"
+        stroke="#5C3A21"
+        stroke-width="1.2"
+        stroke-linejoin="round"/>
+
     </svg>
   </div>
 
-  <script>
-    const pincel = document.getElementById("cursorPincel");
-    // Paleta de pigmentos artesanales (terracota, añil, ocre, jade)
-    const coloresArtesanales = ["#C85A32", "#2B5B84", "#D99B26", "#3E7B67"];
+  <!-- SCRIPTS DE LA TIENDA -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let currentX = -100;
-    let currentY = -100;
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-
-    // Efecto al presionar el clic y dejar una manchita de pintura
-    window.addEventListener("mousedown", (e) => {
-      pincel.classList.add("presionado");
-      crearMancha(e.clientX, e.clientY);
-    });
-
-    window.addEventListener("mouseup", () => {
-      pincel.classList.remove("presionado");
-    });
-
-    function crearMancha(x, y) {
-      const mancha = document.createElement("div");
-      mancha.classList.add("gota-pintura");
-      const colorRandom = coloresArtesanales[Math.floor(Math.random() * coloresArtesanales.length)];
-      mancha.style.backgroundColor = colorRandom;
-      mancha.style.left = `${x}px`;
-      mancha.style.top = `${y}px`;
-      document.body.appendChild(mancha);
-
-      // Limpia el elemento cuando termina la animación
-      setTimeout(() => {
-        mancha.remove();
-      }, 600);
-    }
-
-    function animarCursor() {
-      // Movimiento fluido sin retraso molesto para comprar o navegar
-      currentX += (mouseX - currentX) * 0.45;
-      currentY += (mouseY - currentY) * 0.45;
-
-      pincel.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-      requestAnimationFrame(animarCursor);
-    }
-
-    animarCursor();
-  </script>
 </body>
 
 </html>
